@@ -1,0 +1,61 @@
+<!-- pages/circle/index.wxml 互动圈 -->
+<view class="page">
+  <!-- 顶部功能导航：标题 + 搜索 + 发布 -->
+  <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-title">互动圈</view>
+      <view class="nav-actions">
+        <view class="nav-icon" hover-class="hover-dim" bindtap="onSearch">🔍</view>
+        <view class="nav-icon" hover-class="hover-dim" bindtap="onPublish">＋</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类标签栏 -->
+  <view class="tab-wrap">
+    <scroll-view scroll-x class="tabs" enhanced show-scrollbar="{{false}}">
+      <view class="tabs-inner">
+        <view wx:for="{{circleTabs}}" wx:key="id"
+          class="tab {{active === item.id ? 'tab--active' : ''}}"
+          bindtap="onTabTap" data-id="{{item.id}}">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 纵向信息流帖子 -->
+  <view class="feed">
+    <view class="post-card" wx:for="{{list}}" wx:key="id">
+      <!-- 作者信息 -->
+      <view class="post-user">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="user-info">
+          <view class="author">{{item.author}}</view>
+          <view class="location ellipsis">📍 {{item.location}}</view>
+        </view>
+      </view>
+
+      <!-- 帖子大图：左下角评论气泡，右下角点赞心 -->
+      <view class="post-img-wrap" wx:if="{{item.images.length > 0}}">
+        <image class="post-img" src="{{item.images[0]}}" mode="aspectFill" />
+        <view class="img-count" wx:if="{{item.images.length > 1}}">1/{{item.images.length}}</view>
+        <view class="overlay-btns">
+          <view class="bubble" hover-class="hover-dim" catchtap="onComment" data-id="{{item.id}}">
+            <text class="bubble-icon">💬</text>
+            <text class="bubble-num">{{item.comments}}</text>
+          </view>
+          <view class="like {{item.liked ? 'like--on' : ''}}" hover-class="hover-dim" catchtap="onLike"
+            data-id="{{item.id}}">
+            <text class="like-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+            <text class="like-num">{{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 正文 -->
+      <view class="post-content">{{item.content}}</view>
+      <view class="post-time">{{item.time}}</view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">该圈子暂无动态，快来抢沙发～</view>
+  </view>
+</view>

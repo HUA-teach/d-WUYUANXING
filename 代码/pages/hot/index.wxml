@@ -1,0 +1,78 @@
+<!-- pages/hot/index.wxml 热门景点页 -->
+<view class="page">
+  <!-- 页头 -->
+  <view class="header">
+    <view class="header-title">热门景点</view>
+    <view class="header-sub">左右滑动，切换不同景区</view>
+  </view>
+
+  <!-- 顶部横向标签栏：篁岭晒秋 / 月亮湾 / 灵岩洞 / 婺女洲 -->
+  <view class="tab-wrap">
+    <scroll-view scroll-x class="tabs" enhanced show-scrollbar="{{false}}">
+      <view class="tabs-inner">
+        <view wx:for="{{hotTabs}}" wx:key="id"
+          class="tab {{activeTab === item.id ? 'tab--active' : ''}}"
+          bindtap="onTabTap" data-id="{{item.id}}">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="content">
+    <!-- 大图滑动卡片：上面是图片，下面是评分/门票/开放时间/官方介绍，右上角收藏心 -->
+    <swiper class="big-swiper" previous-margin="32rpx" next-margin="32rpx" circular
+      current="{{currentIndex}}" bindchange="onSwiperChange">
+      <swiper-item wx:for="{{list}}" wx:key="id">
+        <view class="big-card">
+          <view class="big-cover-wrap">
+            <image class="big-cover" src="{{item.cover}}" mode="aspectFill" />
+            <view class="heart {{favorites[item.id] ? 'heart--on' : ''}}" catchtap="onFavorite"
+              data-id="{{item.id}}">{{favorites[item.id] ? '♥' : '♡'}}</view>
+          </view>
+          <view class="big-body">
+            <view class="big-name">{{item.name}}</view>
+            <view class="big-row">
+              <text class="stars">★★★★★</text>
+              <text class="big-rating">{{item.rating}} 分</text>
+              <text class="visits">{{item.visits}} 人来过</text>
+            </view>
+            <view class="big-meta">
+              <view class="meta-item">
+                <text class="meta-label">门票</text>
+                <text class="meta-value meta-price">{{item.price > 0 ? '¥' + item.price + ' 起' : '免费'}}</text>
+              </view>
+              <view class="meta-item">
+                <text class="meta-label">开放</text>
+                <text class="meta-value">{{item.openTime}}</text>
+              </view>
+            </view>
+            <view class="big-intro">{{item.intro}}</view>
+            <view class="big-btn" hover-class="btn-hover" bindtap="onDetailTap" data-id="{{item.id}}">景点详情 ›</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view class="list-title">热点 · 全部景区</view>
+
+    <view class="list">
+      <view class="scenic-card" wx:for="{{allScenics}}" wx:key="id" hover-class="card-hover"
+        bindtap="onScenicTap" data-id="{{item.id}}">
+        <view class="cover-wrap">
+          <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+          <view class="rating"><text class="star">★</text><text class="rating-num">{{item.rating}}</text></view>
+        </view>
+        <view class="card-body">
+          <view class="card-name">{{item.name}}</view>
+          <view class="intro ellipsis-2">{{item.intro}}</view>
+          <view class="card-foot">
+            <view class="price-box">
+              <text class="price">{{item.price > 0 ? '¥' + item.price : '免费'}}</text>
+              <text class="price-label">{{item.price > 0 ? '起' : ''}}</text>
+            </view>
+            <view class="detail-btn">详情 ›</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

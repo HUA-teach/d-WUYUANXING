@@ -1,0 +1,90 @@
+<!-- pages/hotel/index.wxml 酒店预订页 -->
+<view class="page">
+  <!-- 酒店大图 -->
+  <swiper class="hero" autoplay circular interval="4000" duration="500" indicator-dots
+    indicator-color="rgba(255,255,255,.5)" indicator-active-color="#ffffff">
+    <swiper-item wx:for="{{hotel.images}}" wx:key="*this">
+      <image class="hero-img" src="{{item}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 基础信息 -->
+  <view class="info-card">
+    <view class="hotel-name">{{hotel.name}}</view>
+    <view class="hotel-meta">
+      <text class="hotel-rating">★ {{hotel.rating}}</text>
+      <text class="hotel-review">{{hotel.reviewCount}} 条点评</text>
+    </view>
+    <view class="hotel-address">📍 {{hotel.address}}</view>
+    <view class="tag-row">
+      <text class="tag" wx:for="{{hotel.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    </view>
+    <view class="hotel-desc">{{hotel.desc}}</view>
+  </view>
+
+  <!-- 入住日期 -->
+  <view class="date-card">
+    <view class="date-item">
+      <text class="date-label">入住</text>
+      <picker mode="date" value="{{checkIn}}" start="{{today}}" bindchange="onCheckInChange">
+        <view class="date-value">{{checkIn}} <text class="date-arrow">›</text></view>
+      </picker>
+    </view>
+    <view class="nights">
+      <text class="nights-num">{{nights}}</text>
+      <text class="nights-label">晚</text>
+    </view>
+    <view class="date-item date-item--right">
+      <text class="date-label">离店</text>
+      <picker mode="date" value="{{checkOut}}" start="{{checkIn}}" bindchange="onCheckOutChange">
+        <view class="date-value">{{checkOut}} <text class="date-arrow">›</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 房型列表 -->
+  <view class="section-title">选择房型</view>
+  <view class="room-list">
+    <view class="room-card" wx:for="{{hotel.rooms}}" wx:key="id" hover-class="room-hover"
+      bindtap="onRoomTap" data-id="{{item.id}}">
+      <image class="room-img" src="{{item.cover}}" mode="aspectFill" />
+      <view class="room-body">
+        <view class="room-head">
+          <text class="room-name">{{item.name}}</text>
+          <text class="room-left">仅剩 {{item.left}} 间</text>
+        </view>
+        <view class="room-tags">
+          <text class="room-tag">{{item.bed}}</text>
+          <text class="room-tag">{{item.guests}}</text>
+        </view>
+        <view class="room-facilities">
+          <text class="facility" wx:for="{{item.facilities}}" wx:for-item="f" wx:key="*this">{{f}}</text>
+        </view>
+        <view class="room-foot">
+          <view class="room-price"><text class="rmb">¥</text>{{item.price}}<text class="per-night">/晚</text></view>
+          <view class="room-pick {{selectedRoom === item.id ? 'room-pick--on' : ''}}">
+            {{selectedRoom === item.id ? '已选' : '选择'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-space" />
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="icon-btn" hover-class="hover-dim" bindtap="onService">
+      <text class="icon-btn-icon">🎧</text>
+      <text class="icon-btn-text">客服</text>
+    </view>
+    <view class="icon-btn" hover-class="hover-dim" bindtap="onFavorite">
+      <text class="icon-btn-icon">{{fav ? '❤️' : '🤍'}}</text>
+      <text class="icon-btn-text">收藏</text>
+    </view>
+    <view class="book-btn" hover-class="btn-hover" bindtap="onBook">
+      <view class="book-price">¥{{totalPrice}}</view>
+      <view class="book-text">立即预订</view>
+    </view>
+  </view>
+</view>

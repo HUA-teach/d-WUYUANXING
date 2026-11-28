@@ -1,0 +1,142 @@
+/* pages/guideList/index.wxss 攻略列表页 */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  background: var(--bg);
+}
+
+.search-bar {
+  padding: 16rpx 32rpx;
+  background: var(--card);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 24rpx;
+  border-radius: 40rpx;
+  background: #eef0e8;
+}
+
+.search-icon {
+  font-size: 26rpx;
+  margin-right: 8rpx;
+}
+
+.search-ph {
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+.tab-wrap {
+  padding: 0 32rpx;
+  background: var(--card);
+}
+
+/* 瀑布流 */
+.waterfall {
+  display: flex;
+  padding: 20rpx 24rpx 0;
+}
+
+.column {
+  flex: 1;
+  min-width: 0;
+}
+
+.column:first-child {
+  margin-right: 16rpx;
+}
+
+.guide-card {
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.card-hover {
+  transform: scale(0.98);
+  transition: transform 0.2s;
+}
+
+.guide-cover {
+  width: 100%;
+  height: 260rpx;
+}
+
+.guide-cover--tall {
+  height: 340rpx;
+}
+
+.guide-body {
+  padding: 16rpx;
+}
+
+.guide-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.guide-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.g-tag {
+  margin: 0 8rpx 6rpx 0;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background: var(--tag-bg);
+  font-size: 18rpx;
+  color: var(--primary-dark);
+}
+
+.guide-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 6rpx;
+}
+
+.guide-avatar {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.guide-author {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: var(--text-2);
+}
+
+.guide-likes {
+  font-size: 20rpx;
+  color: var(--price);
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+.bottom-tip {
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.hover-dim {
+  opacity: 0.7;
+}

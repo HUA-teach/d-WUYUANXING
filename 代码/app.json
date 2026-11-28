@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/index/index",
+    "pages/hot/index",
+    "pages/scan/index",
+    "pages/circle/index",
+    "pages/mine/index",
+    "pages/scenicDetail/index",
+    "pages/scenicList/index",
+    "pages/map/index",
+    "pages/navigation/index",
+    "pages/hotel/index",
+    "pages/guideList/index",
+    "pages/guideDetail/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "婺源行",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f4ee"
+  },
+  "tabBar": {
+    "color": "#8a968c",
+    "selectedColor": "#2f8f6b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/hot/index",
+        "text": "热门"
+      },
+      {
+        "pagePath": "pages/scan/index",
+        "text": "识别"
+      },
+      {
+        "pagePath": "pages/circle/index",
+        "text": "互动圈"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,264 @@
+/* app.wxss - 全局样式
+ * 国风清新文旅：绿 + 徽派白灰
+ * 主题变量统一在此定义，页面通过 var(--xxx) 使用
+ */
+page {
+  --primary: #2f8f6b;
+  --primary-light: #5fb894;
+  --primary-dark: #1f6b4d;
+
+  --bg: #f6f4ee;
+  --card: #ffffff;
+
+  --text: #2c3a2e;
+  --text-2: #5c6b5e;
+  --text-3: #8a968c;
+
+  --border: #e3e0d4;
+  --divider: #eeece3;
+
+  --price: #c0392b;
+  --autumn: #d97706;
+  --tag-bg: #eaf4ef;
+  --gold: #c8a45c;
+
+  --radius-sm: 8rpx;
+  --radius: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-pill: 48rpx;
+
+  --shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+image {
+  display: block;
+}
+
+/* 通用单行省略 */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 通用两行省略 */
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 卡片 */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* 主按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-primary:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+/* 区块标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0 16rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+}
+
+/* ============================================
+ * 通用业务样式：分类标签栏 + 景点卡片
+ * （首页、热门页共用，避免重复定义）
+ * ============================================ */
+
+/* 横向分类标签栏 */
+.tabs {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.tabs-inner {
+  display: inline-flex;
+  padding: 8rpx 0 16rpx;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60rpx;
+  padding: 0 28rpx;
+  margin-right: 16rpx;
+  border-radius: 40rpx;
+  background: var(--card);
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.tab--active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(47, 143, 107, 0.3);
+}
+
+/* 景点卡片 */
+.scenic-card {
+  display: flex;
+  margin-bottom: 24rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.card-hover {
+  transform: scale(0.98);
+  transition: transform 0.2s;
+}
+
+.cover-wrap {
+  position: relative;
+  width: 220rpx;
+  flex-shrink: 0;
+}
+
+.cover {
+  width: 220rpx;
+  height: 100%;
+  min-height: 220rpx;
+}
+
+.rating {
+  position: absolute;
+  left: 8rpx;
+  top: 8rpx;
+  display: flex;
+  align-items: center;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.star {
+  font-size: 18rpx;
+  color: var(--autumn);
+}
+
+.rating-num {
+  margin-left: 4rpx;
+  font-size: 18rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 24rpx;
+}
+
+.card-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.tag {
+  margin: 0 8rpx 8rpx 0;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: var(--tag-bg);
+  font-size: 20rpx;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.intro {
+  font-size: 24rpx;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8rpx;
+}
+
+.price-box {
+  display: flex;
+  align-items: baseline;
+}
+
+.price {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--price);
+}
+
+.price-label {
+  margin-left: 4rpx;
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.detail-btn {
+  height: 48rpx;
+  padding: 0 20rpx;
+  border-radius: 30rpx;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  font-size: 22rpx;
+  line-height: 48rpx;
+  color: #ffffff;
+}
+
+.hover-dim {
+  opacity: 0.7;
+}

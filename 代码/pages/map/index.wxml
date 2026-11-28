@@ -1,0 +1,38 @@
+<!-- pages/map/index.wxml 目的地地图页 -->
+<view class="page">
+  <!-- 全屏地图：双指可缩放，标注所有婺源景区点位 -->
+  <map
+    id="wuyuanMap"
+    class="map"
+    latitude="{{center.latitude}}"
+    longitude="{{center.longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    show-location="{{true}}"
+    enable-zoom="{{true}}"
+    bindmarkertap="onMarkerTap"
+    bindtap="onMapTap"
+  />
+
+  <!-- 顶部悬浮信息卡片 -->
+  <view class="top-layer" style="padding-top: {{statusBarHeight}}px;">
+    <view class="back" hover-class="hover-dim" bindtap="onBack">‹</view>
+
+    <view class="info-card">
+      <view class="info-head">
+        <view class="info-left">
+          <view class="info-name">{{selected.name}}</view>
+          <view class="info-meta">
+            <text class="info-star">★ {{selected.rating}}</text>
+            <text class="info-tip">婺源 · 距您约 {{distance}} km</text>
+          </view>
+        </view>
+        <view class="info-detail" hover-class="hover-dim" bindtap="onViewDetail">详情 ›</view>
+      </view>
+
+      <view class="nav-btn" hover-class="btn-hover" bindtap="onStartNavigate">开始导航</view>
+    </view>
+
+    <view class="hint">点击地图上的景点名称可切换查看</view>
+  </view>
+</view>
