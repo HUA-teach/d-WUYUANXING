@@ -1,0 +1,138 @@
+.hot-page {
+  min-height: 100vh;
+  padding: 32rpx 24rpx;
+  background: linear-gradient(180deg, #f0f6ed 0, #f6f8f5 360rpx);
+}
+
+.hot-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 8rpx 30rpx;
+}
+
+.eyebrow {
+  color: #8da293;
+  font-size: 17rpx;
+  letter-spacing: 3rpx;
+}
+
+.page-title {
+  margin-top: 8rpx;
+  color: #355d43;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 44rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.page-desc {
+  margin-top: 8rpx;
+  color: #829087;
+  font-size: 23rpx;
+}
+
+.season-stamp {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  width: 72rpx;
+  height: 88rpx;
+  border: 2rpx solid #86a782;
+  border-radius: 10rpx;
+  color: #73956f;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 28rpx;
+  line-height: 1.35;
+  text-align: center;
+  transform: rotate(5deg);
+}
+
+.hot-tab-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.hot-tabs {
+  display: flex;
+  gap: 16rpx;
+  padding: 4rpx 4rpx 24rpx;
+}
+
+.hot-tab {
+  flex-shrink: 0;
+  min-width: 150rpx;
+  padding: 15rpx 26rpx;
+  border: 1rpx solid #e2e9e0;
+  border-radius: 34rpx;
+  background: #ffffff;
+  color: #68766c;
+  font-size: 25rpx;
+  text-align: center;
+}
+
+.hot-tab.active {
+  border-color: #62b967;
+  background: #62b967;
+  box-shadow: 0 8rpx 18rpx rgba(84, 170, 91, 0.18);
+  color: #ffffff;
+}
+
+.featured-section {
+  padding: 0 4rpx;
+}
+
+.featured-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  color: #91a096;
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+}
+
+.featured-label text:first-child {
+  color: #47604f;
+  font-size: 27rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.rank-section {
+  padding: 0 4rpx;
+}
+
+.rank-item {
+  position: relative;
+  margin-bottom: 22rpx;
+  padding-left: 34rpx;
+}
+
+.rank-number {
+  position: absolute;
+  top: 24rpx;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #f6f8f5;
+  border-radius: 50%;
+  background: #a9b3ac;
+  color: #ffffff;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.rank-number.top-rank {
+  background: #6aaf66;
+}
+
+.rank-card {
+  overflow: hidden;
+  border-radius: 24rpx;
+}

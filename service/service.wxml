@@ -1,0 +1,33 @@
+<view class="secondary-page">
+  <view class="secondary-hero">
+    <view class="hero-kicker">{{config.en}} · WUYUAN VOYAGE</view>
+    <view class="hero-title">{{config.title}}</view>
+    <view class="hero-description">{{config.description}}</view>
+    <view class="hero-seal">{{config.mark}}</view>
+  </view>
+
+  <view class="secondary-content">
+    <view class="notice">{{config.note}}</view>
+    <view wx:if="{{items.length}}" class="service-list card">
+      <view class="service-item" wx:for="{{items}}" wx:key="title">
+        <view class="service-symbol">{{index + 1}}</view>
+        <view class="service-copy">
+          <view class="service-title">{{item.title}}</view>
+          <view class="service-subtitle">{{item.subtitle}}</view>
+          <view class="service-bottom">
+            <text class="service-meta">{{item.meta}}</text>
+            <button class="service-action pressable" data-index="{{index}}" bindtap="handleAction">{{item.action}}</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state card">
+      <view class="empty-mark">{{type === 'posts' ? '记' : '藏'}}</view>
+      <view class="empty-title">{{type === 'posts' ? '还没有发布过动态' : '还没有收藏景点'}}</view>
+      <view class="empty-text">{{type === 'posts' ? '去互动圈写下第一段徽州旅行见闻吧' : '遇见心动的风景时，点击收藏就能在这里找到'}}</view>
+      <button class="primary-button empty-action pressable" bindtap="goExplore">{{type === 'posts' ? '去互动圈' : '去发现景点'}}</button>
+    </view>
+    <view class="demo-footnote">本地模拟服务 · 无真实交易与信息提交</view>
+  </view>
+</view>

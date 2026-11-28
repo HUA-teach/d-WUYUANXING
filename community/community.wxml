@@ -1,0 +1,65 @@
+<view class="community-page">
+  <view class="community-header">
+    <view>
+      <view class="community-eyebrow">TRAVEL MOMENTS</view>
+      <view class="community-title">遇见同路的旅人</view>
+    </view>
+    <view class="header-search pressable" bindtap="searchPosts"><icon type="search" size="21" color="#5F7966" /></view>
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="category-row">
+      <view class="category-item pressable {{activeCategory === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" data-category="{{item}}" bindtap="selectCategory">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="feed-tip"><text></text> 分享此刻的徽州 <text></text></view>
+
+  <view wx:if="{{posts.length}}" class="post-list">
+    <view class="post-card card" wx:for="{{posts}}" wx:key="id">
+      <view class="post-user-row">
+        <image class="post-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="post-user-info">
+          <view class="post-user">{{item.user}}<text>{{item.category}}</text></view>
+          <view class="post-meta">{{item.location}} · {{item.time}}</view>
+        </view>
+        <view class="follow-button pressable" bindtap="sharePost">分享</view>
+      </view>
+
+      <view class="post-content">{{item.content}}</view>
+      <view class="post-images count-{{item.images.length}}" wx:if="{{item.images.length}}">
+        <image wx:for="{{item.images}}" wx:for-item="image" wx:key="*this" src="{{image}}" mode="aspectFill" class="pressable" data-id="{{item.id}}" data-src="{{image}}" bindtap="previewImage" />
+      </view>
+
+      <view class="post-footer">
+        <view class="location-label">婺源旅行记</view>
+        <view class="post-actions">
+          <view class="post-action pressable {{item.liked ? 'liked' : ''}}" data-id="{{item.id}}" bindtap="toggleLike"><text class="action-symbol">{{item.liked ? '已赞' : '点赞'}}</text><text>{{item.likes}}</text></view>
+          <view class="post-action pressable" data-id="{{item.id}}" bindtap="showComments"><text class="action-symbol">评论</text><text>{{item.comments}}</text></view>
+          <view class="post-action pressable" bindtap="sharePost"><text class="action-symbol">转发</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-circle card">
+    <view class="empty-circle-mark">圈</view>
+    <view class="empty-circle-title">这个圈子还很安静</view>
+    <view class="empty-circle-text">成为第一个分享旅行故事的人吧</view>
+    <button class="empty-publish pressable" bindtap="openPublisher">发布新动态</button>
+  </view>
+
+  <view class="publisher-fab pressable" bindtap="openPublisher"><text>＋</text><view>发布</view></view>
+  <view class="feed-bottom">— 更多徽州故事，等你续写 —</view>
+  <view class="safe-bottom"></view>
+
+  <view wx:if="{{showPublisher}}" class="publisher-mask" bindtap="closePublisher">
+    <view class="publisher-panel" catchtap="stopPropagation">
+      <view class="publisher-head"><text>分享旅行见闻</text><text class="pressable" bindtap="closePublisher">×</text></view>
+      <view class="publisher-user"><image src="/assets/avatars/avatar-user.png" mode="aspectFill" /><view><text>旅人小青</text><text>发布到 · {{activeCategory}}</text></view></view>
+      <textarea value="{{newContent}}" bindinput="onContentInput" maxlength="300" auto-height="{{true}}" placeholder="此刻的婺源，有什么想与大家分享？" placeholder-class="publisher-placeholder"></textarea>
+      <view class="mock-image-picker"><image src="/assets/images/huangling.png" mode="aspectFill" /><view><text>本地风景占位图</text><text>发布演示动态将自动附带</text></view><text class="image-check">已选</text></view>
+      <view class="publisher-bottom"><text>{{newContent.length}} / 300</text><button class="publish-button pressable" bindtap="publishPost">发布动态</button></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,34 @@
+<view class="secondary-page">
+  <view class="secondary-hero">
+    <view class="hero-kicker">TRAVEL VOICES · WUYUAN</view>
+    <view class="hero-title">听见旅人回声</view>
+    <view class="hero-description">一段真实感受，一句温暖回应，让旅途故事继续生长。</view>
+    <view class="hero-seal">言</view>
+  </view>
+
+  <view class="secondary-content">
+    <view class="source-card card">
+      <image class="source-image {{type === 'post' ? 'avatar' : ''}}" src="{{summary.image}}" mode="aspectFill" />
+      <view class="source-body"><view>{{summary.title}}</view><text>{{summary.subtitle}}</text><view class="source-content">{{summary.content}}</view></view>
+    </view>
+
+    <view class="comment-count">全部评论 <text>{{comments.length}}</text></view>
+    <view class="comment-list card">
+      <view class="comment-row" wx:for="{{comments}}" wx:key="id">
+        <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="comment-main">
+          <view class="comment-user"><text>{{item.user}}</text><text>{{item.date}}</text></view>
+          <view wx:if="{{type === 'spot' && item.rating}}" class="comment-rating">旅行评分 {{item.rating}}.0</view>
+          <view class="comment-content">{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="editor-card card">
+      <view class="editor-title">写下你的旅行感受</view>
+      <textarea class="form-textarea" value="{{newComment}}" maxlength="300" bindinput="onInput" placeholder="分享体验或回应旅人，评论仅保存在当前设备" placeholder-class="form-placeholder"></textarea>
+      <view class="editor-bottom"><text>{{newComment.length}} / 300</text><button class="publish-comment pressable" bindtap="publishComment">发布评论</button></view>
+    </view>
+    <view class="demo-footnote">本地模拟评论 · 不上传内容 · 不同步其他用户</view>
+  </view>
+</view>

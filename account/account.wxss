@@ -1,0 +1,17 @@
+@import "../../styles/secondary.wxss";
+
+.agreement-meta { display: flex; flex-direction: column; padding: 22rpx 24rpx; color: #8d9990; font-size: 21rpx; }
+.agreement-meta text + text { margin-top: 6rpx; }
+.agreement-section { margin-top: 20rpx; padding: 26rpx 24rpx; }
+.agreement-section view { color: #405448; font-size: 27rpx; font-weight: 600; }
+.agreement-section text { display: block; margin-top: 12rpx; color: #718076; font-size: 24rpx; line-height: 1.85; text-align: justify; }
+.agreement-thanks { margin: 30rpx 12rpx; color: #8e9b91; font-family: "STKaiti", "KaiTi", serif; font-size: 23rpx; text-align: center; }
+.code-row { display: flex; gap: 16rpx; }
+.code-row .form-input { flex: 1; min-width: 0; }
+.code-button { flex-shrink: 0; width: 190rpx; height: 80rpx; border-radius: 16rpx; background: #e8f4e5; color: #55965b; font-size: 22rpx; line-height: 80rpx; }
+.code-button[disabled] { color: #9da79f; opacity: 1; }
+.reset-success { display: flex; align-items: center; flex-direction: column; padding: 60rpx 38rpx 38rpx; }
+.success-seal { display: flex; align-items: center; justify-content: center; width: 96rpx; height: 96rpx; border-radius: 50%; background: #e6f4e2; color: #58a960; font-size: 48rpx; }
+.reset-title { margin-top: 24rpx; color: #3e5c46; font-size: 31rpx; font-weight: 600; }
+.reset-text { margin: 16rpx 0 34rpx; color: #849087; font-size: 23rpx; line-height: 1.8; text-align: center; }
+.reset-success .primary-button { width: 100%; }

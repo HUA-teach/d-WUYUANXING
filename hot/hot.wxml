@@ -1,0 +1,38 @@
+<view class="hot-page">
+  <view class="hot-heading">
+    <view>
+      <view class="eyebrow">WUYUAN TOP DESTINATIONS</view>
+      <view class="page-title">此刻，婺源正好看</view>
+      <view class="page-desc">从晒秋人家到水墨河畔，收藏你的下一站</view>
+    </view>
+    <view class="season-stamp"><text>秋</text><text>游</text></view>
+  </view>
+
+  <scroll-view class="hot-tab-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="hot-tabs">
+      <view class="hot-tab pressable {{activeId === item.id ? 'active' : ''}}" wx:for="{{hotTabs}}" wx:key="id" data-id="{{item.id}}" bindtap="selectTab">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="featured-section">
+    <view class="featured-label"><text>本期精选</text><text>EDITOR'S CHOICE</text></view>
+    <spot-card spot="{{selectedSpot}}" />
+  </view>
+
+  <view class="rank-section">
+    <view class="section-head">
+      <view class="section-title">热门榜单 <text class="section-subtitle">TOP 08</text></view>
+      <view class="section-more pressable" bindtap="showGuide">榜单说明</view>
+    </view>
+
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{rankedSpots}}" wx:key="id">
+        <view class="rank-number {{index < 3 ? 'top-rank' : ''}}">{{index + 1}}</view>
+        <view class="rank-card">
+          <spot-card spot="{{item}}" mode="horizontal" />
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

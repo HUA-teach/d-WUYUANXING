@@ -1,0 +1,48 @@
+<view class="secondary-page">
+  <view class="secondary-hero">
+    <view class="hero-kicker">SCENIC ROUTE · LOCAL DEMO</view>
+    <view class="hero-title">一路向徽州</view>
+    <view class="hero-description">从{{route.from}}出发，查看前往{{spot.name}}的模拟路线。</view>
+    <view class="hero-seal">行</view>
+  </view>
+
+  <view class="secondary-content">
+    <view class="notice">路线为静态演示，不获取定位，也不调用真实地图服务。</view>
+    <view class="destination-card card">
+      <image class="destination-image" src="{{spot.image}}" mode="aspectFill" />
+      <view class="destination-shade"></view>
+      <view class="destination-copy"><text>SIMULATED DESTINATION</text><view>{{spot.fullName}}</view><text>{{spot.address}}</text></view>
+      <view class="route-pin pin-start">起</view><view class="route-pin pin-end">终</view>
+    </view>
+
+    <view class="mode-row">
+      <view class="mode-item pressable {{activeMode === item.id ? 'active' : ''}}" wx:for="{{modes}}" wx:key="id" data-mode="{{item.id}}" bindtap="chooseMode">
+        <text>{{item.name}}</text><view>{{item.time}}</view>
+      </view>
+    </view>
+
+    <view class="route-summary card">
+      <view class="route-stat"><text>{{route.distance}}</text><view>模拟距离</view></view>
+      <view class="route-divider"></view>
+      <view class="route-stat"><text>{{route.duration}}</text><view>预计用时</view></view>
+      <view class="route-divider"></view>
+      <view class="route-stat"><text>1 条</text><view>推荐路线</view></view>
+    </view>
+
+    <view class="route-detail card">
+      <view class="route-detail-title">路线概览</view>
+      <view class="route-road">{{route.road}}</view>
+      <view class="route-steps">
+        <view class="route-step" wx:for="{{route.steps}}" wx:key="*this">
+          <view class="step-track"><text>{{index + 1}}</text><view wx:if="{{index < route.steps.length - 1}}"></view></view>
+          <view class="step-text">{{item}}</view>
+        </view>
+      </view>
+      <view class="route-tip">出行提示：{{route.tips}}</view>
+    </view>
+
+    <view wx:if="{{started}}" class="navigation-status"><text></text>正在模拟前往{{spot.name}}，请按路线卡片查看分段指引</view>
+    <button class="primary-button navigation-button pressable" bindtap="toggleNavigation">{{started ? '结束模拟导航' : '开始模拟导航'}}</button>
+    <button class="outline-button back-spot pressable" bindtap="backToSpot">返回景点详情</button>
+  </view>
+</view>

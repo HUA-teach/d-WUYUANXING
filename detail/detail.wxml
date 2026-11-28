@@ -1,0 +1,106 @@
+<view class="detail-page">
+  <view class="detail-hero">
+    <image src="{{spot.image}}" mode="aspectFill" />
+    <view class="hero-shade"></view>
+    <view class="hero-copy">
+      <view class="hero-tag">{{spot.tag}}</view>
+      <view class="hero-title">{{spot.fullName}}</view>
+      <view class="hero-en">WUYUAN VOYAGE · SLOW TRAVEL</view>
+    </view>
+  </view>
+
+  <view class="detail-content">
+    <view class="summary-card card">
+      <view class="summary-top">
+        <view class="summary-title-block">
+          <view class="summary-title">{{spot.name}}</view>
+          <view class="rating-line"><text class="rating-score">{{spot.rating}}</text><text> / 5.0</text><text class="rating-text"> 旅行者好评</text></view>
+        </view>
+        <view class="favorite-action pressable {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
+          <view class="favorite-mark">{{isFavorite ? '已藏' : '收藏'}}</view>
+        </view>
+      </view>
+      <view class="summary-price">
+        <block wx:if="{{spot.price > 0}}">
+          <text class="currency">¥</text><text class="big-price">{{spot.price}}</text><text class="price-person"> / 人起</text>
+          <text wx:if="{{spot.originalPrice > spot.price}}" class="original-price">¥{{spot.originalPrice}}</text>
+        </block>
+        <text wx:else class="free-price">免费开放</text>
+        <text class="ticket-tag">可预约</text>
+      </view>
+
+      <view class="info-list">
+        <view class="info-row pressable" bindtap="openNavigation">
+          <text class="info-mark">址</text>
+          <text class="info-text">{{spot.address}}</text>
+          <text class="info-arrow">›</text>
+        </view>
+        <view class="info-row">
+          <text class="info-mark">时</text>
+          <text class="info-text">{{spot.hours}}</text>
+        </view>
+        <view class="info-row pressable" bindtap="showContact">
+          <text class="info-mark">话</text>
+          <text class="info-text phone">{{spot.phone}}</text>
+          <text class="info-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-section card">
+      <view class="detail-section-title"><text class="title-mark">策</text><text>游玩攻略</text></view>
+      <view class="guide-duration"><text>推荐时长</text><text>{{spot.duration}}</text></view>
+      <view class="highlight-list">
+        <text class="highlight-item" wx:for="{{spot.highlights}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="guide-text">{{spot.guide}}</view>
+    </view>
+
+    <view class="detail-section card">
+      <view class="detail-section-title"><text class="title-mark">序</text><text>景点介绍</text></view>
+      <view class="intro-text">{{spot.intro}}</view>
+      <view class="hui-divider"><text></text><view>徽 州 印 象</view><text></text></view>
+    </view>
+
+    <view class="detail-section card">
+      <view class="detail-section-title"><text class="title-mark">影</text><text>照片图集</text><text class="section-count">{{spot.gallery.length}} 张</text></view>
+      <view class="gallery-grid">
+        <image wx:for="{{spot.gallery}}" wx:key="*this" src="{{item}}" data-src="{{item}}" bindtap="previewImage" mode="aspectFill" class="pressable" />
+      </view>
+    </view>
+
+    <view class="detail-section card comment-section">
+      <view class="detail-section-title"><text class="title-mark">言</text><text>用户评论</text><text class="comment-more pressable" bindtap="showAllComments">全部 ›</text></view>
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+        <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="comment-body">
+          <view class="comment-user"><text>{{item.user}}</text><text>{{item.date}}</text></view>
+          <view class="comment-rating">评分 {{item.rating}}.0</view>
+          <view class="comment-text">{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+  <view class="booking-bar">
+    <view class="bar-action pressable" bindtap="openNavigation"><text class="bar-mark">航</text><text>导航</text></view>
+    <view class="bar-action pressable {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite"><text class="bar-mark">藏</text><text>{{isFavorite ? '已收藏' : '收藏'}}</text></view>
+    <button class="book-button pressable" bindtap="openBooking">{{spot.price > 0 ? '立即预定 · ¥' + spot.price + '起' : '免费预约'}}</button>
+  </view>
+
+  <view wx:if="{{showBooking}}" class="modal-mask" bindtap="closeBooking">
+    <view class="booking-sheet" catchtap="stopPropagation">
+      <view class="sheet-handle"></view>
+      <view class="sheet-title">预约门票 <text>仅作原型演示</text></view>
+      <view class="sheet-spot"><image src="{{spot.image}}" mode="aspectFill" /><view><text>{{spot.fullName}}</text><text>{{spot.hours}}</text></view></view>
+      <view class="sheet-label">选择出行日期</view>
+      <view class="date-list">
+        <view class="date-item pressable {{selectedDate === item ? 'active' : ''}}" wx:for="{{dates}}" wx:key="*this" data-date="{{item}}" bindtap="chooseDate">{{item}}</view>
+      </view>
+      <view class="count-row"><text>门票数量</text><view class="stepper"><button class="pressable" data-delta="-1" bindtap="changeCount">−</button><text>{{ticketCount}}</text><button class="pressable" data-delta="1" bindtap="changeCount">＋</button></view></view>
+      <view class="booking-total"><text>模拟合计</text><view wx:if="{{spot.price > 0}}">¥ <text>{{totalPrice}}</text></view><view wx:else>免费</view></view>
+      <button class="primary-button pressable" bindtap="confirmBooking">确认预定（不支付）</button>
+    </view>
+  </view>
+</view>

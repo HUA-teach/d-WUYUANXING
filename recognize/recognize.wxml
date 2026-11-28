@@ -1,0 +1,78 @@
+<view class="recognize-page">
+  <view class="recognize-hero">
+    <image src="/assets/images/recognize-demo.png" mode="aspectFill" />
+    <view class="recognize-shade"></view>
+    <view class="hero-text">
+      <view class="eyebrow">AI DISCOVERY · LOCAL DEMO</view>
+      <view class="hero-title">识一物，懂徽州</view>
+      <view class="hero-subtitle">建筑、植物、风物，都能成为你的旅行向导</view>
+    </view>
+    <view wx:if="{{recognizing}}" class="scan-frame">
+      <view class="corner corner-a"></view><view class="corner corner-b"></view>
+      <view class="corner corner-c"></view><view class="corner corner-d"></view>
+      <view class="scan-line"></view>
+      <text>正在分析画面中的徽派特征</text>
+    </view>
+  </view>
+
+  <view class="recognize-actions card">
+    <view class="action-item pressable" data-type="camera" bindtap="startRecognition">
+      <view class="action-icon camera-icon"><text>拍</text><view></view></view>
+      <text class="action-name">拍照识别</text>
+      <text class="action-desc">对准眼前风物</text>
+    </view>
+    <view class="action-divider"></view>
+    <view class="action-item pressable" data-type="album" bindtap="startRecognition">
+      <view class="action-icon album-icon"><text>相</text><view></view></view>
+      <text class="action-name">从相册选择</text>
+      <text class="action-desc">发现照片故事</text>
+    </view>
+  </view>
+
+  <view wx:if="{{hasResult}}" class="result-card card">
+    <view class="result-label">识别结果 <text>模拟置信度 98.6%</text></view>
+    <view class="result-main pressable" bindtap="showResultDetail">
+      <image src="/assets/images/recognize-demo.png" mode="aspectFill" />
+      <view class="result-info">
+        <view class="result-name">马头墙</view>
+        <view class="result-type">徽派建筑 · 防火山墙</view>
+        <view class="result-desc">层叠错落的白墙黛瓦，勾勒出徽州古村独特的天际线。</view>
+        <view class="result-link">查看文化解读 ›</view>
+      </view>
+    </view>
+    <button class="save-result pressable" bindtap="saveResult">收藏识别结果</button>
+  </view>
+
+  <view class="history-section">
+    <view class="section-head">
+      <view class="section-title">最近识别</view>
+      <view class="section-more pressable" data-type="history" bindtap="showAll">查看全部 ›</view>
+    </view>
+    <scroll-view scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}" class="history-scroll">
+      <view class="history-row">
+        <view class="history-item pressable" wx:for="{{history}}" wx:key="id" data-id="{{item.id}}" bindtap="showResultDetail">
+          <image src="{{item.image}}" mode="aspectFill" />
+          <view class="history-name">{{item.name}}</view>
+          <view class="history-type">{{item.type}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="favorite-section">
+    <view class="section-head">
+      <view class="section-title">识别收藏 <text class="section-subtitle">MY COLLECTION</text></view>
+      <view class="section-more pressable" data-type="favorite" bindtap="showAll">查看全部 ›</view>
+    </view>
+    <view class="favorite-grid">
+      <view class="favorite-item pressable" wx:for="{{favorites}}" wx:key="id" data-id="{{item.id}}" bindtap="showResultDetail">
+        <image src="{{item.image}}" mode="aspectFill" />
+        <view class="favorite-mask"></view>
+        <view class="favorite-copy"><text>{{item.name}}</text><text>{{item.type}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="demo-note">识别结果由本地模拟数据生成，不会读取真实照片</view>
+  <view class="safe-bottom"></view>
+</view>

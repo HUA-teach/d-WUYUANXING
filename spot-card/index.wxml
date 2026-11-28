@@ -1,0 +1,21 @@
+<view class="spot-card card pressable {{mode === 'horizontal' ? 'horizontal' : ''}}" bindtap="goDetail" hover-class="none">
+  <view class="image-wrap">
+    <image class="spot-image" src="{{spot.image}}" mode="aspectFill" lazy-load="{{true}}" />
+    <text class="spot-badge">{{spot.tag}}</text>
+  </view>
+  <view class="spot-content">
+    <view class="name-row">
+      <text class="spot-name">{{spot.name}}</text>
+      <text class="spot-rating">{{spot.rating}} 分</text>
+    </view>
+    <text class="spot-description">{{spot.description}}</text>
+    <view class="spot-footer">
+      <view class="price-wrap">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{spot.price}}</text>
+        <text class="price-unit">起</text>
+      </view>
+      <text class="spot-duration">{{spot.duration}}</text>
+    </view>
+  </view>
+</view>

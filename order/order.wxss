@@ -1,0 +1,35 @@
+@import "../../styles/secondary.wxss";
+
+.success-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 34rpx 24rpx;
+}
+
+.success-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82rpx;
+  height: 82rpx;
+  border-radius: 50%;
+  background: #e6f4e2;
+  color: #56a75e;
+  font-size: 44rpx;
+}
+
+.success-title { margin-top: 16rpx; color: #3e5d46; font-size: 30rpx; font-weight: 600; }
+.success-text { margin-top: 6rpx; color: #929d95; font-size: 22rpx; }
+
+.order-spot { display: flex; margin-top: 22rpx; padding: 22rpx; }
+.order-spot image { flex-shrink: 0; width: 150rpx; height: 150rpx; margin-right: 22rpx; border-radius: 18rpx; }
+.order-spot-copy { display: flex; flex: 1; flex-direction: column; justify-content: center; }
+.order-spot-copy view { color: #354b3c; font-size: 29rpx; font-weight: 600; }
+.order-spot-copy text { margin-top: 8rpx; color: #7d8b81; font-size: 22rpx; }
+.order-spot-copy text:nth-child(2) { color: #59a260; }
+.order-info { margin-top: 22rpx; }
+.order-price { color: #df784b; font-size: 28rpx; font-weight: 600; }
+.order-notice { margin-top: 22rpx; margin-bottom: 0; }
+.compact-button { height: 80rpx; font-size: 26rpx; }
+.empty-home { margin-top: 24rpx; }

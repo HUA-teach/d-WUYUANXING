@@ -1,0 +1,31 @@
+<view class="secondary-page">
+  <view class="secondary-hero">
+    <view class="hero-kicker">AI DISCOVERY · LOCAL ARCHIVE</view>
+    <view class="hero-title">徽州风物志</view>
+    <view class="hero-description">回看每一次好奇，把建筑、植物与手艺的故事收进旅途。</view>
+    <view class="hero-seal">识</view>
+  </view>
+
+  <view class="secondary-content">
+    <view class="mode-tabs card">
+      <view class="mode-tab pressable {{mode === 'history' ? 'active' : ''}}" data-mode="history" bindtap="switchMode">最近识别</view>
+      <view class="mode-tab pressable {{mode === 'favorites' ? 'active' : ''}}" data-mode="favorites" bindtap="switchMode">识别收藏</view>
+    </view>
+
+    <view wx:if="{{items.length}}" class="recognition-grid">
+      <view class="recognition-card card pressable" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+        <image src="{{item.image}}" mode="aspectFill" />
+        <view class="recognition-card-body"><view>{{item.name}}</view><text>{{item.type}}</text><view class="recognition-link">查看文化解读 ›</view></view>
+        <button wx:if="{{mode === 'favorites'}}" class="remove-favorite pressable" data-id="{{item.id}}" catchtap="removeFavorite">移除</button>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state card">
+      <view class="empty-mark">识</view>
+      <view class="empty-title">收藏夹还是空的</view>
+      <view class="empty-text">完成一次模拟识别，收藏感兴趣的徽州风物吧</view>
+      <button class="primary-button recognition-empty-button pressable" bindtap="goRecognize">去识别风物</button>
+    </view>
+    <view class="demo-footnote">识别与收藏记录仅保存在当前设备</view>
+  </view>
+</view>

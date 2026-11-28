@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "婺源行",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "spot-card": "/components/spot-card/index"
+  }
+}

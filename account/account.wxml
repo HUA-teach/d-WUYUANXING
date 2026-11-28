@@ -1,0 +1,34 @@
+<view class="secondary-page">
+  <view class="secondary-hero">
+    <view class="hero-kicker">{{type === 'reset' ? 'ACCOUNT HELP · LOCAL DEMO' : 'SERVICE AGREEMENT · WUYUAN'}}</view>
+    <view class="hero-title">{{type === 'reset' ? '找回演示密码' : '用户服务协议'}}</view>
+    <view class="hero-description">{{type === 'reset' ? '通过本地模拟验证，体验完整的账号帮助流程。' : '在开始婺源行原型体验前，请了解以下使用说明。'}}</view>
+    <view class="hero-seal">{{type === 'reset' ? '助' : '约'}}</view>
+  </view>
+
+  <view wx:if="{{type === 'agreement'}}" class="secondary-content">
+    <view class="agreement-meta card"><text>更新日期：2026年11月28日</text><text>适用范围：婺源行纯前端演示项目</text></view>
+    <view class="agreement-section card" wx:for="{{sections}}" wx:key="title"><view>{{item.title}}</view><text>{{item.content}}</text></view>
+    <view class="agreement-thanks">感谢你的阅读。愿你只带走的，是徽州山水的好心情。</view>
+    <button class="primary-button pressable" bindtap="backLogin">我已了解，返回登录</button>
+  </view>
+
+  <view wx:else class="secondary-content">
+    <view wx:if="{{!success}}">
+      <view class="notice">本页不会发送短信、校验真实账号或修改任何真实密码。</view>
+      <view class="form-card card">
+        <view class="form-field"><text class="form-label">手机号</text><input class="form-input" type="number" maxlength="11" value="{{phone}}" data-field="phone" bindinput="onInput" placeholder="请输入11位手机号" placeholder-class="form-placeholder" /></view>
+        <view class="form-field"><text class="form-label">验证码</text><view class="code-row"><input class="form-input" type="number" maxlength="6" value="{{code}}" data-field="code" bindinput="onInput" placeholder="模拟验证码123456" placeholder-class="form-placeholder" /><button class="code-button pressable" disabled="{{countdown > 0}}" bindtap="getCode">{{countdown > 0 ? countdown + 's' : '获取验证码'}}</button></view></view>
+        <view class="form-field"><text class="form-label">新密码</text><input class="form-input" password="{{true}}" maxlength="20" value="{{password}}" data-field="password" bindinput="onInput" placeholder="请输入至少6位新密码" placeholder-class="form-placeholder" /></view>
+        <view class="form-field"><text class="form-label">确认新密码</text><input class="form-input" password="{{true}}" maxlength="20" value="{{confirmPassword}}" data-field="confirmPassword" bindinput="onInput" placeholder="请再次输入新密码" placeholder-class="form-placeholder" /></view>
+        <button class="primary-button pressable" bindtap="submitReset">确认重置（模拟）</button>
+      </view>
+    </view>
+
+    <view wx:else class="reset-success card">
+      <view class="success-seal">✓</view><view class="reset-title">模拟重置完成</view><view class="reset-text">本次操作没有修改真实账号或保存新密码，返回后仍可继续使用原演示登录流程。</view>
+      <button class="primary-button pressable" bindtap="backLogin">返回登录</button>
+    </view>
+    <view class="demo-footnote">账号帮助仅作前端原型展示</view>
+  </view>
+</view>

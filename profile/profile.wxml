@@ -1,0 +1,42 @@
+<view class="profile-page">
+  <view class="profile-hero">
+    <image src="/assets/images/profile-bg.png" mode="aspectFill" />
+    <view class="profile-shade"></view>
+    <view class="profile-hero-copy"><text>MY JOURNEY</text><view>把日子过成风景</view></view>
+  </view>
+
+  <view class="profile-card card">
+    <view class="user-row">
+      <image class="user-avatar" src="/assets/avatars/avatar-user.png" mode="aspectFill" />
+      <view class="user-info"><view class="user-name">旅人小青 <text>慢行体验官</text></view><view class="user-phone">{{phoneText}}</view></view>
+      <view class="edit-profile pressable" bindtap="editProfile">资料 ›</view>
+    </view>
+    <view class="stats-row">
+      <view class="stat-item pressable" wx:for="{{stats}}" wx:key="label" data-label="{{item.label}}" bindtap="showStat"><text>{{item.value}}</text><view>{{item.label}}</view></view>
+    </view>
+  </view>
+
+  <view class="trip-card card">
+    <view class="trip-head"><text>我的旅行</text><view class="add-trip pressable" bindtap="addTrip">＋ 新计划</view></view>
+    <view class="trip-main pressable" bindtap="openTrip">
+      <image src="/assets/images/huangling.png" mode="aspectFill" />
+      <view class="trip-copy"><view class="trip-label">NEXT TRIP · 本周日</view><view class="trip-title">篁岭晒秋一日慢行</view><view class="trip-desc">晒工坊 → 五桂堂 → 垒心桥</view></view>
+      <text class="trip-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="services-section">
+    <view class="section-head"><view class="section-title">更多服务 <text class="section-subtitle">SERVICES</text></view></view>
+    <view class="services-card card">
+      <view class="service-item pressable" wx:for="{{services}}" wx:key="id" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="handleService">
+        <view class="service-icon tone-{{item.tone}}"><text>{{item.mark}}</text><view></view></view>
+        <text class="service-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="profile-quote"><text></text><view>心安之处，即是吾乡</view><text></text></view>
+  <button class="logout-button pressable" bindtap="logout">退出演示账号</button>
+  <view class="version-text">婺源行 WUYUAN VOYAGE · 前端原型 V1.0</view>
+  <view class="safe-bottom"></view>
+</view>

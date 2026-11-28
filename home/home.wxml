@@ -1,0 +1,83 @@
+<view class="home-page">
+  <view class="home-hero">
+    <view class="brand-row">
+      <view>
+        <view class="hello">山水有约，自在婺源</view>
+        <view class="home-brand">婺源行 <text>WUYUAN VOYAGE</text></view>
+      </view>
+      <view class="location pressable" bindtap="goHot">
+        <view class="location-dot"></view>
+        <text>婺源</text>
+      </view>
+    </view>
+
+    <view class="search-box">
+      <icon type="search" size="18" color="#87958c" />
+      <input value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" placeholder="搜目的地、攻略、酒店、航班" placeholder-class="search-placeholder" />
+      <view wx:if="{{keyword}}" class="search-clear pressable" bindtap="clearSearch">×</view>
+      <view class="search-action pressable" bindtap="onSearch">搜索</view>
+    </view>
+  </view>
+
+  <view class="quick-grid">
+    <view class="quick-item pressable" wx:for="{{quickEntries}}" wx:key="id" data-target="{{item.target}}" bindtap="handleEntry">
+      <view class="quick-icon tone-{{item.tone}}">
+        <text>{{item.mark}}</text>
+        <view class="icon-detail"></view>
+      </view>
+      <text class="quick-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="banner-wrap">
+    <swiper class="banner-swiper" autoplay="{{true}}" interval="3500" duration="450" circular="{{true}}" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,0.45)" indicator-active-color="#FFFFFF">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-item pressable" data-id="{{item.id}}" bindtap="goBanner">
+          <image src="{{item.image}}" mode="aspectFill" />
+          <view class="banner-mask"></view>
+          <view class="banner-copy">
+            <view class="banner-kicker">WUYUAN SEASONAL</view>
+            <view class="banner-title">{{item.title}}</view>
+            <view class="banner-subtitle">{{item.subtitle}}</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="recommend-section">
+    <view class="section-head">
+      <view class="section-title">热门推荐 <text class="section-subtitle">DISCOVER</text></view>
+      <view class="section-more pressable" bindtap="goHot">更多 ›</view>
+    </view>
+
+    <scroll-view class="category-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="category-row">
+        <view class="category-item pressable {{activeCategory === item.key && !searchKeyword ? 'active' : ''}}" wx:for="{{homeCategories}}" wx:key="key" data-key="{{item.key}}" bindtap="selectCategory">{{item.name}}</view>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{searchKeyword}}" class="search-result-bar">
+      <text>“{{searchKeyword}}”的搜索结果 · {{filteredSpots.length}} 条</text>
+      <text class="pressable" bindtap="clearSearch">清除</text>
+    </view>
+
+    <view wx:if="{{filteredSpots.length}}" class="spot-grid">
+      <view class="spot-grid-item" wx:for="{{filteredSpots}}" wx:key="id">
+        <spot-card spot="{{item}}" />
+      </view>
+    </view>
+    <view wx:else class="empty-state card">
+      <view class="empty-mark">寻</view>
+      <view class="empty-title">暂未找到相关目的地</view>
+      <view class="empty-text">试试“篁岭”“月亮湾”或“门票”</view>
+      <button class="empty-button pressable" bindtap="clearSearch">查看热门推荐</button>
+    </view>
+  </view>
+
+  <view class="travel-note">
+    <text>徽州慢行计划</text>
+    <view>留一点时间给村落，也留一点给自己。</view>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

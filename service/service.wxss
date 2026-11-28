@@ -1,0 +1,8 @@
+@import "../../styles/secondary.wxss";
+
+.empty-action {
+  width: 280rpx;
+  height: 76rpx;
+  margin-top: 28rpx;
+  font-size: 25rpx;
+}

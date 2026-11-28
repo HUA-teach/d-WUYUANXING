@@ -1,0 +1,40 @@
+<view class="secondary-page order-page">
+  <view class="secondary-hero">
+    <view class="hero-kicker">RESERVATION · LOCAL DEMO</view>
+    <view class="hero-title">山水之约已记下</view>
+    <view class="hero-description">模拟预定已完成，带着轻松心情期待下一次出发。</view>
+    <view class="hero-seal">约</view>
+  </view>
+
+  <view wx:if="{{order}}" class="secondary-content">
+    <view class="success-card card">
+      <view class="success-mark">✓</view>
+      <view class="success-title">预定演示成功</view>
+      <view class="success-text">未生成真实订单，也未发起任何支付</view>
+    </view>
+
+    <view class="order-spot card">
+      <image src="{{order.image}}" mode="aspectFill" />
+      <view class="order-spot-copy"><view>{{order.spotName}}</view><text>预约成功 · 待出行</text><text>{{order.date}}</text></view>
+    </view>
+
+    <view class="info-list card order-info">
+      <view class="info-row"><text class="info-label">订单编号</text><text class="info-value">{{order.id}}</text></view>
+      <view class="info-row"><text class="info-label">出行日期</text><text class="info-value">{{order.date}}</text></view>
+      <view class="info-row"><text class="info-label">门票数量</text><text class="info-value">{{order.count}} 张</text></view>
+      <view class="info-row"><text class="info-label">创建时间</text><text class="info-value">{{order.createdAt}}</text></view>
+      <view class="info-row"><text class="info-label">模拟合计</text><text class="info-value order-price">{{order.total > 0 ? '¥' + order.total : '免费'}}</text></view>
+    </view>
+
+    <view class="notice order-notice">请留意：本页仅用于展示预定结果与订单信息，不可作为真实入园凭证。</view>
+    <view class="two-button-row">
+      <button class="outline-button pressable" bindtap="goHome">返回首页</button>
+      <button class="primary-button compact-button pressable" bindtap="goExplore">继续浏览</button>
+    </view>
+  </view>
+
+  <view wx:else class="secondary-content">
+    <view class="empty-state card"><view class="empty-mark">单</view><view class="empty-title">没有找到这笔模拟订单</view><view class="empty-text">可返回景点详情重新体验预定流程</view></view>
+    <button class="primary-button empty-home pressable" bindtap="goHome">返回首页</button>
+  </view>
+</view>

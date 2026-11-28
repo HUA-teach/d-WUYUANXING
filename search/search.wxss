@@ -1,0 +1,25 @@
+@import "../../styles/secondary.wxss";
+
+.search-tip {
+  margin-top: 34rpx;
+  color: #9aa59d;
+  font-size: 21rpx;
+  text-align: center;
+}
+
+.spot-result {
+  margin-bottom: 20rpx;
+}
+
+.result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.empty-reset {
+  width: 260rpx;
+  height: 72rpx;
+  margin-top: 26rpx;
+  font-size: 24rpx;
+}

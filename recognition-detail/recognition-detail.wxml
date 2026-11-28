@@ -1,0 +1,36 @@
+<view class="secondary-page recognition-detail-page">
+  <view class="culture-hero">
+    <image src="{{detail.image}}" mode="aspectFill" bindtap="previewImage" />
+    <view class="culture-shade"></view>
+    <view class="culture-copy"><text>WUYUAN CULTURE · LOCAL DEMO</text><view>{{detail.name}}</view><text>{{detail.subtitle}}</text></view>
+  </view>
+
+  <view class="culture-content">
+    <view class="culture-summary card">
+      <view class="culture-type">{{detail.type}} <text>模拟识别档案</text></view>
+      <view class="culture-tags"><text wx:for="{{detail.tags}}" wx:key="*this">{{item}}</text></view>
+      <view class="culture-intro">{{detail.intro}}</view>
+    </view>
+
+    <view class="culture-section card">
+      <view class="culture-section-title"><text>文</text>文化解读</view>
+      <view class="culture-paragraph">{{detail.detail}}</view>
+      <view class="hui-quote">一物一见，皆是徽州。</view>
+    </view>
+
+    <view class="culture-section card">
+      <view class="culture-section-title"><text>游</text>观察与体验</view>
+      <view class="culture-paragraph">{{detail.tip}}</view>
+    </view>
+
+    <view class="related-title">相关目的地 <text>WHERE TO SEE</text></view>
+    <view class="related-spot card pressable" wx:for="{{relatedSpots}}" wx:key="id" data-id="{{item.id}}" bindtap="openSpot">
+      <image src="{{item.image}}" mode="aspectFill" />
+      <view class="related-copy"><view>{{item.fullName}}</view><text>{{item.description}}</text><text>{{item.rating}}分 · {{item.tag}}</text></view>
+      <text class="related-arrow">›</text>
+    </view>
+
+    <button class="primary-button culture-favorite pressable" bindtap="toggleFavorite">{{isFavorite ? '已收藏 · 点击取消' : '收藏这份文化档案'}}</button>
+    <view class="demo-footnote">识别结果与文化内容为本地模拟，仅供界面演示</view>
+  </view>
+</view>

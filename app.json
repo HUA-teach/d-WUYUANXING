@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/hot/hot",
+    "pages/recognize/recognize",
+    "pages/community/community",
+    "pages/profile/profile",
+    "pages/detail/detail",
+    "pages/service/service",
+    "pages/search/search",
+    "pages/navigation/navigation",
+    "pages/comments/comments",
+    "pages/order/order",
+    "pages/recognition-list/recognition-list",
+    "pages/recognition-detail/recognition-detail",
+    "pages/trip/trip",
+    "pages/account/account"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "婺源行",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F6F8F5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8B938D",
+    "selectedColor": "#55B95A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/hot/hot",
+        "text": "热门",
+        "iconPath": "assets/tabbar/hot.png",
+        "selectedIconPath": "assets/tabbar/hot-active.png"
+      },
+      {
+        "pagePath": "pages/recognize/recognize",
+        "text": "识别",
+        "iconPath": "assets/tabbar/recognize.png",
+        "selectedIconPath": "assets/tabbar/recognize-active.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "互动圈",
+        "iconPath": "assets/tabbar/community.png",
+        "selectedIconPath": "assets/tabbar/community-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tabbar/profile.png",
+        "selectedIconPath": "assets/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,211 @@
+@import "../../styles/secondary.wxss";
+
+.destination-card {
+  position: relative;
+  height: 260rpx;
+  overflow: hidden;
+}
+
+.destination-image,
+.destination-shade {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.destination-shade {
+  background: linear-gradient(90deg, rgba(27, 50, 35, 0.75), rgba(27, 50, 35, 0.08));
+}
+
+.destination-copy {
+  position: absolute;
+  top: 48rpx;
+  left: 30rpx;
+  width: 65%;
+  color: #ffffff;
+}
+
+.destination-copy > text:first-child {
+  font-size: 17rpx;
+  letter-spacing: 2rpx;
+  opacity: 0.7;
+}
+
+.destination-copy view {
+  margin: 10rpx 0;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.destination-copy > text:last-child {
+  font-size: 21rpx;
+  opacity: 0.8;
+}
+
+.route-pin {
+  position: absolute;
+  right: 54rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54rpx;
+  height: 54rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.75);
+  border-radius: 50% 50% 50% 8rpx;
+  background: #65b468;
+  color: #ffffff;
+  font-size: 22rpx;
+  transform: rotate(-12deg);
+}
+
+.pin-start { top: 56rpx; }
+.pin-end { right: 126rpx; bottom: 44rpx; background: #d69758; }
+
+.mode-row {
+  display: flex;
+  gap: 18rpx;
+  margin: 24rpx 0;
+}
+
+.mode-item {
+  flex: 1;
+  padding: 18rpx;
+  border: 1rpx solid #e0e8dd;
+  border-radius: 18rpx;
+  background: #ffffff;
+  color: #6f7f74;
+  text-align: center;
+  font-size: 25rpx;
+}
+
+.mode-item view {
+  margin-top: 4rpx;
+  color: #96a198;
+  font-size: 21rpx;
+}
+
+.mode-item.active {
+  border-color: #75b579;
+  background: #edf6e9;
+  color: #4f9657;
+}
+
+.route-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 26rpx 12rpx;
+}
+
+.route-stat {
+  flex: 1;
+  text-align: center;
+}
+
+.route-stat text {
+  color: #3e6548;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.route-stat view {
+  margin-top: 4rpx;
+  color: #96a198;
+  font-size: 20rpx;
+}
+
+.route-divider {
+  width: 1rpx;
+  height: 46rpx;
+  background: #e3eae0;
+}
+
+.route-detail {
+  margin-top: 22rpx;
+  padding: 28rpx 26rpx;
+}
+
+.route-detail-title {
+  color: #354c3d;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.route-road {
+  margin-top: 14rpx;
+  padding: 18rpx;
+  border-radius: 14rpx;
+  background: #f1f6ee;
+  color: #6b7d70;
+  font-size: 23rpx;
+}
+
+.route-steps {
+  margin-top: 26rpx;
+}
+
+.route-step {
+  display: flex;
+  min-height: 100rpx;
+}
+
+.step-track {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 56rpx;
+  margin-right: 18rpx;
+}
+
+.step-track text {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  background: #e5f2e1;
+  color: #589b5e;
+  font-size: 21rpx;
+}
+
+.step-track view {
+  flex: 1;
+  width: 2rpx;
+  margin: 8rpx 0;
+  background: #d8e7d4;
+}
+
+.step-text {
+  flex: 1;
+  padding: 4rpx 0 24rpx;
+  color: #59695e;
+  font-size: 24rpx;
+}
+
+.route-tip {
+  padding-top: 20rpx;
+  border-top: 1rpx solid #e8ede5;
+  color: #939e95;
+  font-size: 21rpx;
+}
+
+.navigation-status {
+  margin-top: 22rpx;
+  color: #55965a;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+.navigation-status text {
+  display: inline-block;
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: #62b568;
+}
+
+.navigation-button { margin-top: 24rpx; }
+.back-spot { margin-top: 18rpx; }

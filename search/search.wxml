@@ -1,0 +1,57 @@
+<view class="secondary-page search-page">
+  <view class="secondary-hero">
+    <view class="hero-kicker">DISCOVER · WUYUAN</view>
+    <view class="hero-title">{{type === 'post' ? '寻找同路故事' : '寻一处徽州风景'}}</view>
+    <view class="hero-description">{{type === 'post' ? '搜索旅人分享的路线、机位与旅行见闻。' : '搜目的地、古村与游玩灵感，重新发现婺源。'}}</view>
+    <view class="hero-seal">寻</view>
+  </view>
+
+  <view class="secondary-content">
+    <view class="search-panel">
+      <icon type="search" size="18" color="#829087" />
+      <input class="search-input" value="{{keyword}}" focus="{{true}}" confirm-type="search" bindinput="onInput" bindconfirm="doSearch" placeholder="{{type === 'post' ? '搜索动态、用户或地点' : '搜索景点、标签或介绍'}}" placeholder-class="form-placeholder" />
+      <button class="search-submit pressable" bindtap="doSearch">搜索</button>
+    </view>
+
+    <block wx:if="{{!searched}}">
+      <view class="word-section card">
+        <view class="word-heading">热门搜索</view>
+        <view class="word-list">
+          <view class="word-chip pressable" wx:for="{{hotWords}}" wx:key="*this" data-keyword="{{item}}" bindtap="chooseHot">{{item}}</view>
+        </view>
+      </view>
+      <view wx:if="{{history.length}}" class="word-section card">
+        <view class="record-head"><text>搜索历史</text><view class="text-button pressable" bindtap="clearHistory">清空</view></view>
+        <view class="word-list">
+          <view class="word-chip pressable" wx:for="{{history}}" wx:key="*this" data-keyword="{{item}}" bindtap="chooseHot">{{item}}</view>
+        </view>
+      </view>
+      <view class="search-tip">输入关键词后，结果仅来自本地模拟景点与动态</view>
+    </block>
+
+    <view wx:else class="result-section">
+      <view class="result-heading"><text>“{{keyword}}”共 {{results.length}} 条结果</text><text class="text-button pressable" bindtap="clearSearch"> 重新搜索</text></view>
+      <block wx:if="{{results.length}}">
+        <view wx:if="{{type === 'spot'}}">
+          <view class="spot-result" wx:for="{{results}}" wx:key="id"><spot-card spot="{{item}}" mode="horizontal" /></view>
+        </view>
+        <view wx:else>
+          <view class="result-card card pressable" wx:for="{{results}}" wx:key="id" data-id="{{item.id}}" bindtap="openPost">
+            <image class="result-image" src="{{item.avatar}}" mode="aspectFill" />
+            <view class="result-body">
+              <view class="result-title">{{item.user}} · {{item.category}}</view>
+              <view class="result-text">{{item.content}}</view>
+              <view class="result-meta">{{item.location}} · {{item.likes}} 赞 · {{item.comments}} 评论</view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-state card">
+        <view class="empty-mark">寻</view>
+        <view class="empty-title">暂未找到相关内容</view>
+        <view class="empty-text">试试热门关键词，或换一个更简短的描述</view>
+        <button class="outline-button empty-reset pressable" bindtap="clearSearch">返回热门搜索</button>
+      </view>
+    </view>
+  </view>
+</view>

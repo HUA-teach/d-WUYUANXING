@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "热门景点",
+  "usingComponents": {
+    "spot-card": "/components/spot-card/index"
+  }
+}

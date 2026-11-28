@@ -1,0 +1,179 @@
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #29473a;
+}
+
+.login-bg,
+.login-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.login-mask {
+  background: linear-gradient(180deg, rgba(17, 38, 32, 0.28) 0%, rgba(17, 38, 32, 0.56) 52%, rgba(17, 38, 32, 0.88) 100%);
+}
+
+.login-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: calc(96rpx + env(safe-area-inset-top)) 48rpx calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: #ffffff;
+}
+
+.brand-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.78);
+  border-radius: 12rpx;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 50rpx;
+}
+
+.brand-name {
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 60rpx;
+  font-weight: 600;
+  letter-spacing: 10rpx;
+}
+
+.brand-en {
+  margin-top: 6rpx;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 22rpx;
+  letter-spacing: 7rpx;
+}
+
+.brand-slogan {
+  margin-top: 24rpx;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 27rpx;
+  letter-spacing: 4rpx;
+}
+
+.login-panel {
+  margin-top: 64rpx;
+  padding: 32rpx 36rpx 28rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(20rpx);
+}
+
+.mode-tabs {
+  display: flex;
+  margin-bottom: 16rpx;
+  gap: 48rpx;
+}
+
+.mode-item {
+  position: relative;
+  padding: 8rpx 4rpx 16rpx;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 30rpx;
+}
+
+.mode-item.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mode-item.active::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 32rpx;
+  height: 5rpx;
+  border-radius: 4rpx;
+  background: #8be28a;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.form-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 104rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.28);
+}
+
+.field-label {
+  flex-shrink: 0;
+  width: 112rpx;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 25rpx;
+}
+
+.field-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  color: #ffffff;
+  font-size: 27rpx;
+}
+
+.field-placeholder {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.code-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 156rpx;
+  height: 60rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.36);
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 23rpx;
+  white-space: nowrap;
+}
+
+.code-button[disabled] {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.submit-button {
+  margin-top: 40rpx;
+}
+
+.find-password {
+  padding: 24rpx 0 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.agreement {
+  margin-top: auto;
+  padding-top: 40rpx;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 21rpx;
+  text-align: center;
+}
+
+.agreement text {
+  color: rgba(255, 255, 255, 0.86);
+}

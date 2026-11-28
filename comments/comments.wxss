@@ -1,0 +1,46 @@
+@import "../../styles/secondary.wxss";
+
+.source-card {
+  display: flex;
+  padding: 24rpx;
+}
+
+.source-image {
+  flex-shrink: 0;
+  width: 126rpx;
+  height: 126rpx;
+  margin-right: 22rpx;
+  border-radius: 18rpx;
+}
+
+.source-image.avatar { border-radius: 50%; }
+
+.source-body { flex: 1; min-width: 0; }
+.source-body > view:first-child { color: #34483a; font-size: 28rpx; font-weight: 600; }
+.source-body > text { color: #8b978e; font-size: 21rpx; }
+.source-content { margin-top: 10rpx; color: #6e7d73; font-size: 23rpx; line-height: 1.55; }
+
+.comment-count {
+  margin: 30rpx 4rpx 18rpx;
+  color: #405348;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.comment-count text { margin-left: 8rpx; color: #6da171; font-size: 23rpx; }
+.comment-list { padding: 0 24rpx; }
+.comment-row { display: flex; padding: 26rpx 0; border-bottom: 1rpx solid #edf0eb; }
+.comment-row:last-child { border-bottom: 0; }
+.comment-avatar { flex-shrink: 0; width: 64rpx; height: 64rpx; margin-right: 18rpx; border-radius: 50%; }
+.comment-main { flex: 1; min-width: 0; }
+.comment-user { display: flex; align-items: center; justify-content: space-between; }
+.comment-user text:first-child { color: #4c5d52; font-size: 25rpx; font-weight: 600; }
+.comment-user text:last-child { color: #a2aba4; font-size: 20rpx; }
+.comment-rating { margin-top: 4rpx; color: #d2954e; font-size: 20rpx; }
+.comment-content { margin-top: 12rpx; color: #65746a; font-size: 24rpx; line-height: 1.7; }
+
+.editor-card { margin-top: 24rpx; padding: 26rpx 24rpx; }
+.editor-title { margin-bottom: 18rpx; color: #3f5346; font-size: 27rpx; font-weight: 600; }
+.editor-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 18rpx; }
+.editor-bottom > text { color: #a0aaa2; font-size: 20rpx; }
+.publish-comment { height: 64rpx; padding: 0 30rpx; border-radius: 32rpx; background: #58ad61; color: #ffffff; font-size: 24rpx; line-height: 64rpx; }
