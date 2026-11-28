@@ -1,41 +1,45 @@
 {
-  "description": "婺源行 WUYUAN VOYAGE - 原生微信小程序前端原型",
+  "description": "婺源行 WUYUAN VOYAGE - 纯前端文旅小程序原型",
   "compileType": "miniprogram",
-  "libVersion": "3.4.0",
-  "appid": "wxed19bd813e27a4dc",
+  "appid": "wxaf05b32fcb66f3e3",
   "projectname": "wuyuan-voyage",
+  "libVersion": "3.5.5",
   "setting": {
     "urlCheck": false,
     "es6": true,
     "enhance": true,
     "postcss": true,
     "minified": true,
-    "minifyWXML": true,
-    "lazyloadPlaceholderEnable": false,
-    "compileWorklet": false,
-    "uglifyFileName": false,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
     "uploadWithSourceMap": true,
-    "packNpmManually": false,
-    "packNpmRelationList": [],
-    "minifyWXSS": true,
-    "localPlugins": false,
-    "disableUseStrict": false,
-    "useCompilerPlugins": false,
-    "condition": false,
     "babelSetting": {
       "ignore": [],
       "disablePlugins": [],
       "outputPath": ""
-    }
+    },
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false
   },
   "condition": {},
-  "editorSetting": {
-    "tabIndent": "insertSpaces",
-    "tabSize": 2
-  },
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [],
     "include": []
-  }
+  },
+  "editorSetting": {}
 }
