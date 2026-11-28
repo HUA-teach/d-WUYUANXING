@@ -2,7 +2,7 @@
 
 const userProfile = {
   nickname: '大白',
-  avatar: 'https://picsum.photos/id/64/200/200',
+  avatar: '/images/avatar_mine.jpg',
   // 顶部三组数据：浏览历史 / 收藏 / 红包优惠券
   stats: [
     { label: '浏览历史', value: '10' },

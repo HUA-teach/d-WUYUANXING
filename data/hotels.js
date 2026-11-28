@@ -3,11 +3,12 @@
 const hotel = {
   id: 'h1',
   name: '婺源徽派山居度假酒店',
-  cover: 'https://picsum.photos/id/787/750/500',
+  cover: '/images/bg_hotel.jpg',
   images: [
-    'https://picsum.photos/id/787/750/500',
-    'https://picsum.photos/id/1082/750/500',
-    'https://picsum.photos/id/3/750/500'
+    '/images/bg_hotel.jpg',
+    '/images/hotel_1.jpg',
+    '/images/hotel_2.jpg',
+    '/images/hotel_3.jpg'
   ],
   rating: 4.7,
   reviewCount: 1286,
@@ -18,7 +19,7 @@ const hotel = {
     {
       id: 'r1',
       name: '徽派庭院大床房',
-      cover: 'https://picsum.photos/id/787/300/200',
+      cover: '/images/hotel_4.jpg',
       price: 468,
       bed: '1.8m 大床',
       guests: '可住 2 人',
@@ -28,7 +29,7 @@ const hotel = {
     {
       id: 'r2',
       name: '山景双床房',
-      cover: 'https://picsum.photos/id/1082/300/200',
+      cover: '/images/hotel_5.jpg',
       price: 528,
       bed: '2 张 1.2m 床',
       guests: '可住 2 人',
@@ -38,7 +39,7 @@ const hotel = {
     {
       id: 'r3',
       name: '亲子家庭套房',
-      cover: 'https://picsum.photos/id/3/300/200',
+      cover: '/images/hotel_6.jpg',
       price: 698,
       bed: '大床 + 单人床',
       guests: '可住 3 人',

@@ -1,0 +1,121 @@
+<!-- pages/index/index.wxml 首页 -->
+<view class="page">
+  <!-- 顶部搜索框 -->
+  <view class="search-bar">
+    <view class="search-box" hover-class="hover-dim" bindtap="onSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜目的地、攻略、酒店、航班</text>
+    </view>
+  </view>
+
+  <!-- 轮播 Banner（自动滑动） -->
+  <view class="banner-wrap">
+    <swiper class="banner" autoplay circular interval="3500" duration="500" bindchange="onBannerChange">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-item" bindtap="onBannerTap" data-title="{{item.title}}">
+          <image class="banner-img" src="{{item.image}}" mode="aspectFill" />
+          <view class="banner-mask" />
+          <text class="banner-title">{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="dots">
+      <view wx:for="{{banners}}" wx:key="id" class="dot {{currentBanner === index ? 'dot--active' : ''}}" />
+    </view>
+  </view>
+
+  <!-- 功能九宫格 -->
+  <view class="section">
+    <view class="grid">
+      <view class="grid-item" wx:for="{{categories}}" wx:key="id" hover-class="hover-dim"
+        bindtap="onCategoryTap" data-id="{{item.id}}" data-name="{{item.name}}">
+        <view class="grid-icon"><text class="grid-icon-text">{{item.icon}}</text></view>
+        <text class="grid-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-title">热门推荐</view>
+
+    <!-- 分类标签 -->
+    <scroll-view scroll-x class="tabs" enhanced show-scrollbar="{{false}}">
+      <view class="tabs-inner">
+        <view wx:for="{{recommendTabs}}" wx:key="id"
+          class="tab {{activeTab === item.id ? 'tab--active' : ''}}"
+          bindtap="onTabTap" data-id="{{item.id}}">{{item.name}}</view>
+      </view>
+    </scroll-view>
+
+    <!-- 景点卡片列表 -->
+    <view class="list">
+      <view class="scenic-card" wx:for="{{filteredScenics}}" wx:key="id" hover-class="card-hover"
+        bindtap="onScenicTap" data-id="{{item.id}}">
+        <view class="cover-wrap">
+          <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+          <view class="rating"><text class="star">★</text><text class="rating-num">{{item.rating}}</text></view>
+        </view>
+        <view class="card-body">
+          <view class="card-name">{{item.name}}</view>
+          <view class="tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+          <view class="intro ellipsis-2">{{item.intro}}</view>
+          <view class="card-foot">
+            <view class="price-box">
+              <text class="price">{{item.price > 0 ? '¥' + item.price : '免费'}}</text>
+              <text class="price-label">{{item.price > 0 ? '起' : ''}}</text>
+            </view>
+            <view class="detail-btn">详情 ›</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 限时特惠门票推送 -->
+  <view class="section">
+    <view class="section-title">限时特惠门票</view>
+    <scroll-view scroll-x class="h-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="h-scroll-inner">
+        <view class="ticket-card" wx:for="{{ticketDeals}}" wx:key="id" hover-class="hover-dim"
+          bindtap="onTicketTap" data-id="{{item.scenicId}}">
+          <view class="ticket-cover-wrap">
+            <image class="ticket-cover" src="{{item.cover}}" mode="aspectFill" />
+            <view class="ticket-tag">{{item.tag}}</view>
+          </view>
+          <view class="ticket-body">
+            <view class="ticket-title ellipsis">{{item.title}}</view>
+            <view class="ticket-foot">
+              <text class="ticket-price">{{item.price > 0 ? '¥' + item.price : '免费'}}</text>
+              <text class="ticket-old" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 一日游攻略推荐 -->
+  <view class="section">
+    <view class="section-title">一日游攻略推荐</view>
+    <view class="guide-list">
+      <view class="guide-card" wx:for="{{dayTrips}}" wx:key="id" hover-class="card-hover"
+        bindtap="onGuideTap" data-id="{{item.id}}">
+        <image class="guide-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="guide-body">
+          <view class="guide-title ellipsis">{{item.title}}</view>
+          <view class="guide-summary ellipsis-2">{{item.summary}}</view>
+          <view class="guide-meta">
+            <image class="guide-avatar" src="{{item.avatar}}" mode="aspectFill" />
+            <text class="guide-author">{{item.author}}</text>
+            <text class="guide-info">{{item.views}}阅读 · {{item.duration}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">- 已经到底啦 -</view>
+</view>

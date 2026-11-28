@@ -168,7 +168,7 @@
   line-height: 76rpx;
   text-align: center;
   color: #ffffff;
-  box-shadow: 0 6rpx 14rpx rgba(47, 143, 107, 0.35);
+  box-shadow: 0 6rpx 14rpx rgba(94, 182, 68, 0.35);
 }
 
 .btn-hover {

@@ -1,0 +1,77 @@
+<!-- pages/scan/index.wxml 识别详情页 -->
+<view class="page">
+  <!-- 全屏背景轮播：婺源徽派民居风景，底部小圆点指示器 -->
+  <swiper class="bg-swiper" autoplay circular interval="4000" duration="600"
+    bindchange="onBgChange">
+    <swiper-item wx:for="{{bgImages}}" wx:key="id">
+      <image class="bg-img" src="{{item.image}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+  <view class="bg-mask" />
+
+  <!-- 前景内容层 -->
+  <view class="overlay" style="padding-top: {{statusBarHeight + 44}}px;">
+    <!-- 顶部导航栏：左返回箭头，中间标题 -->
+    <view class="nav" style="height: 44px;">
+      <view class="nav-back" hover-class="hover-dim" bindtap="onBack">
+        <text class="nav-back-icon">‹</text>
+      </view>
+      <view class="nav-title">识别</view>
+      <view class="nav-placeholder" />
+    </view>
+
+    <!-- 核心操作弹窗：居中圆角卡片，两个圆形按钮 -->
+    <view class="popup">
+      <view class="popup-title">AI 智能识别</view>
+      <view class="popup-sub">拍摄古建筑、婺源风物、非遗物品，一键解读</view>
+      <view class="popup-btns">
+        <view class="circle-btn circle-btn--blue" hover-class="btn-hover" bindtap="onCamera">
+          <view class="circle-icon">📷</view>
+          <text class="circle-label">拍照识别</text>
+        </view>
+        <view class="circle-btn circle-btn--green" hover-class="btn-hover" bindtap="onAlbum">
+          <view class="circle-icon">🖼️</view>
+          <text class="circle-label">从相册选择</text>
+        </view>
+      </view>
+      <view class="dots">
+        <view wx:for="{{bgImages}}" wx:key="id"
+          class="dot {{currentBg === index ? 'dot--active' : ''}}" />
+      </view>
+    </view>
+
+    <!-- 最近识别：横向滑动缩略卡片，标题右侧「查看全部」 -->
+    <view class="panel">
+      <view class="panel-head">
+        <text class="panel-title">最近识别</text>
+        <text class="panel-more" hover-class="hover-dim" bindtap="onViewAll" data-type="history">查看全部 ›</text>
+      </view>
+      <scroll-view scroll-x class="h-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="h-scroll-inner">
+          <view class="thumb-card" wx:for="{{scanHistory}}" wx:key="id" hover-class="hover-dim"
+            bindtap="onThumbTap" data-id="{{item.id}}">
+            <image class="thumb" src="{{item.cover}}" mode="aspectFill" />
+            <text class="thumb-name ellipsis">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 识别收藏 -->
+    <view class="panel">
+      <view class="panel-head">
+        <text class="panel-title">识别收藏</text>
+        <text class="panel-more" hover-class="hover-dim" bindtap="onViewAll" data-type="favorite">查看全部 ›</text>
+      </view>
+      <scroll-view scroll-x class="h-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="h-scroll-inner">
+          <view class="thumb-card" wx:for="{{scanFavorites}}" wx:key="id" hover-class="hover-dim"
+            bindtap="onThumbTap" data-id="{{item.id}}">
+            <image class="thumb" src="{{item.cover}}" mode="aspectFill" />
+            <text class="thumb-name ellipsis">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

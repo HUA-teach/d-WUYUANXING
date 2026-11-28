@@ -1,0 +1,40 @@
+<!-- pages/mine/index.wxml 个人中心 -->
+<view class="page">
+  <!-- 顶部背景横幅 + 头像昵称 -->
+  <view class="banner">
+    <image class="banner-bg" src="/images/banner_mine.jpg" mode="aspectFill" />
+    <view class="banner-mask" />
+    <view class="banner-profile" hover-class="hover-dim" bindtap="onGoLogin">
+      <image class="avatar" src="{{userProfile.avatar}}" mode="aspectFill" />
+      <text class="nickname">{{userProfile.nickname}}</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <!-- 三组数据：浏览历史 / 收藏 / 红包优惠券 -->
+    <view class="stats-card">
+      <view class="stat" wx:for="{{userProfile.stats}}" wx:key="label">
+        <text class="stat-value">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- 我的旅行：绿色按钮 + 加号 -->
+    <view class="trip-btn" hover-class="btn-hover" bindtap="onMyTrip">
+      <view class="trip-plus">+</view>
+      <text class="trip-text">我的旅行</text>
+    </view>
+
+    <!-- 更多服务：2 行 4 列宫格 -->
+    <view class="section-title">更多服务</view>
+    <view class="service-grid">
+      <view class="service-item" wx:for="{{mineItems}}" wx:key="id" hover-class="hover-dim"
+        bindtap="onItemTap" data-name="{{item.name}}">
+        <view class="service-icon"><text class="service-icon-text">{{item.icon}}</text></view>
+        <text class="service-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="footer">婺源行 WUYUAN VOYAGE · 发现最美徽州</view>
+  </view>
+</view>
