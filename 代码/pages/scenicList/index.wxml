@@ -1,0 +1,62 @@
+<!-- pages/scenicList/index.wxml 景点列表页（首页·景点 入口） -->
+<view class="page">
+  <!-- 顶部导航：返回 / 标题 / 分享 -->
+  <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-btn" hover-class="hover-dim" bindtap="onBack">‹</view>
+      <view class="nav-title">景点</view>
+      <view class="nav-btn" hover-class="hover-dim" bindtap="onShare">⤴</view>
+    </view>
+
+    <!-- 分类标签栏 -->
+    <scroll-view scroll-x class="tabs" enhanced show-scrollbar="{{false}}">
+      <view class="tabs-inner">
+        <view wx:for="{{tabs}}" wx:key="id"
+          class="tab {{activeTab === item.id ? 'tab--active' : ''}}"
+          bindtap="onTabTap" data-id="{{item.id}}">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 横向快捷预览卡片 -->
+  <scroll-view scroll-x class="h-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="h-scroll-inner">
+      <view class="preview-card" wx:for="{{list}}" wx:key="id" hover-class="card-hover"
+        bindtap="onScenicTap" data-id="{{item.id}}">
+        <image class="preview-img" src="{{item.cover}}" mode="aspectFill" />
+        <view class="preview-body">
+          <view class="preview-name ellipsis">{{item.name}}</view>
+          <view class="preview-meta">
+            <text class="preview-star">★ {{item.rating}}</text>
+            <text class="preview-price">{{item.price > 0 ? '¥' + item.price : '免费'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 热点纵向列表 -->
+  <view class="section">
+    <view class="section-title">景点热点</view>
+    <view class="list">
+      <view class="row" wx:for="{{list}}" wx:key="id" hover-class="row-hover"
+        bindtap="onScenicTap" data-id="{{item.id}}">
+        <image class="row-img" src="{{item.cover}}" mode="aspectFill" />
+        <view class="row-body">
+          <view class="row-name ellipsis">{{item.name}}</view>
+          <view class="row-intro ellipsis-2">{{item.intro}}</view>
+          <view class="row-meta">
+            <text class="row-rating">★ {{item.rating}}</text>
+            <text class="row-price">{{item.price > 0 ? '¥' + item.price + ' 起' : '免费开放'}}</text>
+          </view>
+        </view>
+        <view class="heart {{favorites[item.id] ? 'heart--on' : ''}}" catchtap="onFavorite"
+          data-id="{{item.id}}">{{favorites[item.id] ? '♥' : '♡'}}</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">该分类暂无景点</view>
+  </view>
+
+  <view class="bottom-tip">- 共 {{list.length}} 个景点 -</view>
+</view>

@@ -1,0 +1,47 @@
+<!-- pages/guideDetail/index.wxml 攻略详情页 -->
+<view class="page">
+  <view class="article">
+    <!-- 标题 -->
+    <view class="title">{{guide.title}}</view>
+
+    <!-- 作者信息 -->
+    <view class="author-row">
+      <image class="avatar" src="{{guide.avatar}}" mode="aspectFill" />
+      <view class="author-info">
+        <text class="author">{{guide.author}}</text>
+        <text class="date">{{guide.date}} · {{guide.views}} 阅读</text>
+      </view>
+      <view class="follow" hover-class="hover-dim" bindtap="onFollow">{{followed ? '已关注' : '+ 关注'}}</view>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tag-row">
+      <text class="tag" wx:for="{{guide.tags}}" wx:for-item="t" wx:key="*this">#{{t}}</text>
+    </view>
+
+    <!-- 正文：段落 / 图片 / 贴士 -->
+    <block wx:for="{{blocks}}" wx:key="idx">
+      <view wx:if="{{item.type === 'p'}}" class="para">
+        <text wx:for="{{item.segments}}" wx:for-item="seg" wx:key="text"
+          class="{{seg.sid ? 'seg-link' : 'seg'}}" data-sid="{{seg.sid}}" bindtap="onSegTap">{{seg.text}}</text>
+      </view>
+
+      <image wx:elif="{{item.type === 'img'}}" class="para-img" src="{{item.src}}" mode="widthFix" />
+
+      <view wx:elif="{{item.type === 'tip'}}" class="tip-box">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">{{item.text}}</text>
+      </view>
+    </block>
+
+    <!-- 文末互动 -->
+    <view class="article-foot">
+      <view class="like-btn {{liked ? 'like-btn--on' : ''}}" hover-class="hover-dim" bindtap="onLike">
+        {{liked ? '❤️ 已赞' : '🤍 点赞'}} {{likeCount}}
+      </view>
+      <view class="share-btn" hover-class="hover-dim" bindtap="onShare">分享攻略</view>
+    </view>
+
+    <view class="more-tip">点击文中绿色的景点名，可直达景点详情</view>
+  </view>
+</view>

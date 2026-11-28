@@ -1,0 +1,58 @@
+<!-- pages/navigation/index.wxml 导航页（模拟高德样式） -->
+<view class="page">
+  <!-- 路线地图 -->
+  <map
+    class="map"
+    latitude="{{dest.latitude}}"
+    longitude="{{dest.longitude}}"
+    scale="{{14}}"
+    polyline="{{polyline}}"
+    markers="{{markers}}"
+    show-location="{{true}}"
+    include-points="{{includePoints}}"
+  />
+
+  <!-- 顶部指引条 -->
+  <view class="top-layer" style="padding-top: {{statusBarHeight}}px;">
+    <view class="turn-card">
+      <view class="turn-icon">↰</view>
+      <view class="turn-info">
+        <view class="turn-main">{{turnText}}</view>
+        <view class="turn-sub">距下一路口 {{turnDistance}} 米</view>
+      </view>
+      <view class="exit" hover-class="hover-dim" bindtap="onExit">退出</view>
+    </view>
+
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress}}%;"></view>
+    </view>
+  </view>
+
+  <!-- 底部信息面板 -->
+  <view class="bottom-panel">
+    <view class="panel-row">
+      <view class="panel-item">
+        <text class="panel-value">{{remainDistance}}</text>
+        <text class="panel-label">剩余距离</text>
+      </view>
+      <view class="panel-item">
+        <text class="panel-value">{{remainTime}}</text>
+        <text class="panel-label">预计用时</text>
+      </view>
+      <view class="panel-item">
+        <text class="panel-value">{{dest.name}}</text>
+        <text class="panel-label">目的地</text>
+      </view>
+    </view>
+
+    <view class="voice-row" hover-class="hover-dim" bindtap="onToggleVoice">
+      <text class="voice-icon">{{voiceOn ? '🔊' : '🔇'}}</text>
+      <text class="voice-text">语音导航{{voiceOn ? '已开启' : '已关闭'}}</text>
+      <view class="switch {{voiceOn ? 'switch--on' : ''}}">
+        <view class="switch-dot" />
+      </view>
+    </view>
+
+    <view class="tip">模拟导航界面，仅作 UI 演示，未接入真实地图 SDK 路径规划</view>
+  </view>
+</view>

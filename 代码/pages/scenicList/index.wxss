@@ -1,0 +1,194 @@
+/* pages/scenicList/index.wxss 景点列表页 */
+.page {
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+  background: var(--bg);
+}
+
+/* 顶部导航 */
+.nav {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 24rpx;
+}
+
+.nav-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  font-size: 40rpx;
+  line-height: 64rpx;
+  text-align: center;
+  color: var(--text);
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 横向快捷预览 */
+.h-scroll {
+  width: 100%;
+  white-space: nowrap;
+  padding: 20rpx 0 0;
+}
+
+.h-scroll-inner {
+  display: inline-flex;
+  padding: 0 32rpx;
+}
+
+.preview-card {
+  width: 240rpx;
+  margin-right: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: inline-block;
+}
+
+.preview-img {
+  width: 100%;
+  height: 160rpx;
+}
+
+.preview-body {
+  padding: 12rpx 16rpx;
+}
+
+.preview-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6rpx;
+}
+
+.preview-star {
+  font-size: 20rpx;
+  color: var(--autumn);
+}
+
+.preview-price {
+  font-size: 22rpx;
+  color: var(--price);
+  font-weight: 600;
+}
+
+.card-hover {
+  transform: scale(0.97);
+  transition: transform 0.2s;
+}
+
+/* 热点列表 */
+.section {
+  padding: 8rpx 32rpx 0;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 20rpx;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.row-hover {
+  background: #fbfaf5;
+}
+
+.row-img {
+  width: 180rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-left: 16rpx;
+}
+
+.row-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.row-intro {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.row-meta {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+
+.row-rating {
+  font-size: 22rpx;
+  color: var(--autumn);
+}
+
+.row-price {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--price);
+}
+
+.heart {
+  width: 56rpx;
+  height: 56rpx;
+  align-self: flex-start;
+  border-radius: 50%;
+  font-size: 34rpx;
+  line-height: 56rpx;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.heart--on {
+  color: var(--price);
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+.bottom-tip {
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.hover-dim {
+  opacity: 0.6;
+}

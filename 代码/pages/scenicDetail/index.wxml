@@ -1,0 +1,116 @@
+<!-- pages/scenicDetail/index.wxml 景点详情（篁岭为例） -->
+<view class="page">
+  <!-- 景点大图 -->
+  <view class="hero">
+    <image class="hero-img" src="{{scenic.cover}}" mode="aspectFill" />
+    <view class="hero-mask" />
+    <view class="hero-fav {{fav ? 'hero-fav--on' : ''}}" hover-class="hover-dim" bindtap="onFavorite">
+      {{fav ? '❤️' : '🤍'}}
+    </view>
+    <view class="hero-info">
+      <view class="hero-name">{{scenic.name}}</view>
+      <view class="hero-meta">
+        <text class="hero-rating">★ {{scenic.rating}}</text>
+        <text class="hero-price">{{scenic.price > 0 ? '¥' + scenic.price + ' 起' : '免费开放'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="body">
+    <!-- 标签 -->
+    <view class="tag-row">
+      <text class="tag" wx:for="{{scenic.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    </view>
+
+    <!-- 基础信息 -->
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-icon">📍</text>
+        <view class="info-content">
+          <text class="info-label">地址</text>
+          <text class="info-value">{{scenic.address}}</text>
+        </view>
+      </view>
+      <view class="info-divider" />
+      <view class="info-row">
+        <text class="info-icon">📞</text>
+        <view class="info-content">
+          <text class="info-label">联系电话</text>
+          <text class="info-value">{{scenic.phone}}</text>
+        </view>
+      </view>
+      <view class="info-divider" />
+      <view class="info-row">
+        <text class="info-icon">🕐</text>
+        <view class="info-content">
+          <text class="info-label">开放时间</text>
+          <text class="info-value">{{scenic.openTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 游玩攻略 -->
+    <view class="section">
+      <view class="section-title">游玩攻略</view>
+      <view class="strategy-card">
+        <view class="strategy-item" wx:for="{{scenic.strategy}}" wx:for-item="step" wx:key="*this">
+          <view class="strategy-num">{{index + 1}}</view>
+          <text class="strategy-text">{{step}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 景点介绍 -->
+    <view class="section">
+      <view class="section-title">景点介绍</view>
+      <view class="desc-card">{{scenic.description}}</view>
+    </view>
+
+    <!-- 照片图集 -->
+    <view class="section">
+      <view class="section-title">照片图集</view>
+      <scroll-view scroll-x class="gallery-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="gallery-inner">
+          <image class="gallery-item" wx:for="{{scenic.gallery}}" wx:for-item="img" wx:key="*this"
+            src="{{img}}" mode="aspectFill" />
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 用户评论 + 打卡头像 -->
+    <view class="section">
+      <view class="section-title">用户评论</view>
+
+      <!-- 打卡头像区 -->
+      <view class="checkin-card">
+        <view class="checkin-left">
+          <view class="checkin-avatars">
+            <image class="checkin-avatar" wx:for="{{checkins}}" wx:key="*this" src="{{item}}" mode="aspectFill" />
+          </view>
+          <text class="checkin-text">已有 {{checkinCount}} 人打卡</text>
+        </view>
+        <view class="checkin-btn" hover-class="hover-dim" bindtap="onCheckin">我也打卡</view>
+      </view>
+
+      <view class="comment-card">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+          <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="comment-body">
+            <view class="comment-head">
+              <text class="comment-author">{{item.author}}</text>
+              <text class="comment-stars">{{item.stars}}</text>
+            </view>
+            <text class="comment-time">{{item.time}}</text>
+            <text class="comment-content">{{item.content}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="nav-btn" hover-class="btn-hover" bindtap="onNavigate">导航</view>
+    <view class="book-btn" hover-class="btn-hover" bindtap="onBook">立即预定</view>
+  </view>
+</view>
