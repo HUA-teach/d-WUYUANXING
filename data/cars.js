@@ -7,7 +7,7 @@ module.exports = [
     seats: '5座',
     gear: '自动挡',
     price: 168,
-    cover: '/images/real/sedan.jpg',
+    cover: '/images/hero_car.jpg',
     tags: ['不计免赔', '免费取消']
   },
   {
@@ -17,7 +17,7 @@ module.exports = [
     seats: '5座',
     gear: '自动挡',
     price: 238,
-    cover: '/images/real/sedan.jpg',
+    cover: '/images/hero_car.jpg',
     tags: ['空间大', '适合自驾']
   },
   {
@@ -27,7 +27,7 @@ module.exports = [
     seats: '7座',
     gear: '自动挡',
     price: 398,
-    cover: '/images/real/hatch.jpg',
+    cover: '/images/scenic_huangling.jpg',
     tags: ['家庭出行', '含保险']
   },
   {
@@ -37,7 +37,7 @@ module.exports = [
     seats: '4座',
     gear: '自动挡',
     price: 98,
-    cover: '/images/real/hatch.jpg',
+    cover: '/images/scenic_huangling.jpg',
     tags: ['古镇代步', '好停车']
   }
 ];

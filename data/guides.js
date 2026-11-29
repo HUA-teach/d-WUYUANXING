@@ -7,9 +7,9 @@ const guides = [
   {
     id: 'g1',
     title: '篁岭晒秋深度一日游｜机位 + 美食全攻略',
-    cover: '/images/real/huangling.jpg',
+    cover: '/images/scenic_huangling.jpg',
     author: '婺源小导游',
-    avatar: '/images/real/avatar2.jpg',
+    avatar: '/images/avatar_b.jpg',
     tag: '一日游',
     views: '3.6万',
     likes: 1286,
@@ -17,7 +17,7 @@ const guides = [
     detail: {
       blocks: [
         { type: 'p', segments: [{ text: '第一次来婺源，强烈建议把一整天留给' }, { text: '篁岭晒秋', sid: 'huangling' }, { text: '。这里挂在山崖上，晒秋景观全国独一份，随手一拍都是大片。' }] },
-        { type: 'img', src: '/images/real/huangling.jpg' },
+        { type: 'img', src: '/images/scenic_huangling.jpg' },
         { type: 'p', segments: [{ text: '推荐路线：索道上山 → 天街 → 晒秋观景台 → 花溪水街 → 垒心桥 → 索道下山，全程约 4 小时。' }] },
         { type: 'tip', text: '避坑：晒秋观景台日落前一小时光线最好，但人最多，想占机位要提前 30 分钟。' },
         { type: 'p', segments: [{ text: '下山后可以顺路去' }, { text: '石门峡', sid: 'shimenxia' }, { text: '溯溪，夏天很清凉；喜欢古村的还能去' }, { text: '江湾', sid: 'jiangwan' }, { text: '看看徽派三雕。' }] }
@@ -27,9 +27,9 @@ const guides = [
   {
     id: 'g2',
     title: '低成本游婺源｜3 天 2 晚人均 500 搞定',
-    cover: '/images/real/likeng.jpg',
+    cover: '/images/scenic_likeng.jpg',
     author: '背包客小林',
-    avatar: '/images/real/avatar3.jpg',
+    avatar: '/images/avatar_c.jpg',
     tag: '省钱路线',
     views: '2.1万',
     likes: 943,
@@ -37,7 +37,7 @@ const guides = [
     detail: {
       blocks: [
         { type: 'p', segments: [{ text: '婺源门票不便宜，但其实很多美景免费。先安排' }, { text: '月亮湾', sid: 'moon' }, { text: '，清晨晨雾免费又出片。' }] },
-        { type: 'img', src: '/images/real/moonbay.jpg' },
+        { type: 'img', src: '/images/scenic_moon.jpg' },
         { type: 'tip', text: '省钱：住宿选县城婺源北站附近，人均 80/晚，公交直达各景区。' },
         { type: 'p', segments: [{ text: '第二天去' }, { text: '庆源古村', sid: 'qingyuan' }, { text: '，门票只要 30，春日油菜花海环绕，游客还少。' }] },
         { type: 'p', segments: [{ text: '第三天逛' }, { text: '彩虹桥', sid: 'rainbow' }, { text: '，宋代廊桥古朴典雅，门票 45，清晨光线最柔和。' }] }
@@ -47,9 +47,9 @@ const guides = [
   {
     id: 'g3',
     title: '省时打卡路线｜一天刷完婺源 5 大精华',
-    cover: '/images/real/cave.jpg',
+    cover: '/images/scenic_cave.jpg',
     author: '旅行的意义',
-    avatar: '/images/real/avatar2.jpg',
+    avatar: '/images/avatar_b.jpg',
     tag: '省力路线',
     views: '1.8万',
     likes: 756,
@@ -57,7 +57,7 @@ const guides = [
     detail: {
       blocks: [
         { type: 'p', segments: [{ text: '时间紧又想多看几个点，建议包车一日游，人均 150 左右，司机兼导游。' }] },
-        { type: 'img', src: '/images/real/cave.jpg' },
+        { type: 'img', src: '/images/scenic_cave.jpg' },
         { type: 'p', segments: [{ text: '上午先冲' }, { text: '篁岭晒秋', sid: 'huangling' }, { text: '（3 小时），中午下山吃农家菜，下午依次打卡' }, { text: '李坑古村', sid: 'likeng' }, { text: '、' }, { text: '江湾', sid: 'jiangwan' }, { text: '。' }] },
         { type: 'tip', text: '省力：篁岭一定坐索道上下，爬山会耗掉半天体力。' },
         { type: 'p', segments: [{ text: '傍晚赶到' }, { text: '月亮湾', sid: 'moon' }, { text: '看日落，一天行程完美收官。' }] }
@@ -67,9 +67,9 @@ const guides = [
   {
     id: 'g4',
     title: '婺源亲子两日游｜带娃也能轻松玩',
-    cover: '/images/real/waterfall.jpg',
+    cover: '/images/scenic_wolong.jpg',
     author: '画画的团子',
-    avatar: '/images/real/avatar5.jpg',
+    avatar: '/images/avatar_e.jpg',
     tag: '一日游',
     views: '1.2万',
     likes: 512,
@@ -77,7 +77,7 @@ const guides = [
     detail: {
       blocks: [
         { type: 'p', segments: [{ text: '带娃出行最重要的是节奏慢。第一天安排' }, { text: '卧龙谷', sid: 'wolonggu' }, { text: '，溪水浅、瀑布多，孩子玩水最开心。' }] },
-        { type: 'img', src: '/images/real/waterfall.jpg' },
+        { type: 'img', src: '/images/scenic_wolong.jpg' },
         { type: 'tip', text: '提示：卧龙谷记得带换洗衣物和防滑鞋，溪边石头较滑。' },
         { type: 'p', segments: [{ text: '第二天去' }, { text: '婺女洲', sid: 'wunvzhou' }, { text: '看非遗演出、逛徽艺小镇，晚上还有水幕秀，孩子看得目不转睛。' }] }
       ]

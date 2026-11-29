@@ -6,12 +6,12 @@
 }
 
 .header {
-  padding: 36rpx 32rpx 24rpx;
+  padding: 40rpx 32rpx 28rpx;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
 }
 
 .header-title {
-  font-size: 42rpx;
+  font-size: 44rpx;
   font-weight: 700;
   color: #ffffff;
 }
@@ -76,12 +76,19 @@
 }
 
 .card-title {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
   font-size: 32rpx;
   font-weight: 700;
   color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .card-meta {
+  flex-shrink: 0;
   font-size: 22rpx;
   color: var(--primary);
 }
@@ -167,9 +174,9 @@
   margin-top: 8rpx;
   padding: 2rpx 12rpx;
   border-radius: 6rpx;
-  background: #f2f4ee;
+  background: var(--tag-bg);
   font-size: 20rpx;
-  color: var(--text-3);
+  color: var(--primary-dark);
 }
 
 .route-arrow {

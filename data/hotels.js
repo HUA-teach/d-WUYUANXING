@@ -5,8 +5,8 @@ const hotel = {
   cover: '/images/real/sixi.jpg',
   gallery: [
     '/images/real/sixi.jpg',
-    '/images/real/hotelroom.jpg',
-    '/images/real/moonbay.jpg'
+    '/images/hotel_1.jpg',
+    '/images/scenic_moon.jpg'
   ],
   rating: 4.8,
   stars: 4,
@@ -18,7 +18,7 @@ const hotel = {
     {
       id: 'r1',
       name: '徽派大床房',
-      cover: '/images/real/hotelroom.jpg',
+      cover: '/images/hotel_1.jpg',
       price: 388,
       originalPrice: 468,
       bed: '1.8m 大床',
@@ -30,7 +30,7 @@ const hotel = {
     {
       id: 'r2',
       name: '徽派双床房',
-      cover: '/images/real/hotelroom.jpg',
+      cover: '/images/hotel_1.jpg',
       price: 428,
       originalPrice: 518,
       bed: '1.2m 双床',
@@ -42,7 +42,7 @@ const hotel = {
     {
       id: 'r3',
       name: '亲子家庭套房',
-      cover: '/images/real/hotelroom.jpg',
+      cover: '/images/hotel_1.jpg',
       price: 688,
       originalPrice: 828,
       bed: '1.8m + 1.2m',

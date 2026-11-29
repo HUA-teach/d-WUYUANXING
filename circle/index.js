@@ -65,6 +65,22 @@ Page({
     wx.switchTab({ url: '/pages/index/index' });
   },
 
+  // 顶部搜索图标：弹出关键词输入，按关键词过滤
+  onSearch() {
+    wx.showModal({
+      title: '搜索帖子',
+      editable: true,
+      placeholderText: '搜索帖子、景点、用户',
+      content: this.data.keyword,
+      success: (res) => {
+        if (!res.confirm) return;
+        const keyword = res.content || '';
+        this.setData({ keyword });
+        this.applyFilter(this.data.active, keyword);
+      }
+    });
+  },
+
   onSearchInput(e) {
     this.setData({ keyword: e.detail.value });
     this.applyFilter(this.data.active, e.detail.value);
@@ -94,6 +110,12 @@ Page({
 
   // 点击图片 / 评论气泡 → 帖子详情
   onPostTap(e) {
+    const id = e.currentTarget.dataset.id;
+    wx.navigateTo({ url: `/pages/postDetail/index?id=${id}` });
+  },
+
+  // 评论气泡 → 帖子详情
+  onComment(e) {
     const id = e.currentTarget.dataset.id;
     wx.navigateTo({ url: `/pages/postDetail/index?id=${id}` });
   },

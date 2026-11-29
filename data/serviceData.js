@@ -22,15 +22,15 @@ const activities = [
 ];
 
 const groups = [
-  { id: 'gr1', name: '周末婺源摄影搭子', members: 12, cover: '/images/real/moonbay.jpg', desc: '一起蹲晨雾、拍晒秋' },
-  { id: 'gr2', name: '亲子古村研学团', members: 8, cover: '/images/real/likeng.jpg', desc: '带孩子认识徽派建筑' }
+  { id: 'gr1', name: '周末婺源摄影搭子', members: 12, cover: '/images/scenic_moon.jpg', desc: '一起蹲晨雾、拍晒秋' },
+  { id: 'gr2', name: '亲子古村研学团', members: 8, cover: '/images/scenic_likeng.jpg', desc: '带孩子认识徽派建筑' }
 ];
 
 const merchantTypes = ['民宿 / 酒店', '餐饮美食', '景区门票', '文创商店', '旅拍服务'];
 
 const cart = [
   { id: 'ca1', name: '婺源皇菊 礼盒装', price: 88, count: 1, cover: '/images/real/chrys.jpg' },
-  { id: 'ca2', name: '徽派马头墙冰箱贴', price: 39, count: 2, cover: '/images/real/jiangwan.jpg' }
+  { id: 'ca2', name: '徽派马头墙冰箱贴', price: 39, count: 2, cover: '/images/scenic_jiangwan.jpg' }
 ];
 
 const equipment = [
@@ -41,15 +41,15 @@ const equipment = [
 ];
 
 const footprints = [
-  { id: 'fp1', name: '篁岭晒秋', time: '2026-11-21 15:20', cover: '/images/real/huangling.jpg' },
-  { id: 'fp2', name: '月亮湾', time: '2026-11-20 07:10', cover: '/images/real/moonbay.jpg' },
-  { id: 'fp3', name: '婺女洲', time: '2026-11-19 20:05', cover: '/images/real/night.jpg' }
+  { id: 'fp1', name: '篁岭晒秋', time: '2026-11-21 15:20', cover: '/images/scenic_huangling.jpg' },
+  { id: 'fp2', name: '月亮湾', time: '2026-11-20 07:10', cover: '/images/scenic_moon.jpg' },
+  { id: 'fp3', name: '婺女洲', time: '2026-11-19 20:05', cover: '/images/scenic_wunvzhou.jpg' }
 ];
 
 const favorites = [
-  { id: 'fv1', name: '篁岭晒秋', cover: '/images/real/huangling.jpg' },
-  { id: 'fv2', name: '李坑古村', cover: '/images/real/likeng.jpg' },
-  { id: 'fv3', name: '灵岩洞', cover: '/images/real/cave.jpg' }
+  { id: 'fv1', name: '篁岭晒秋', cover: '/images/scenic_huangling.jpg' },
+  { id: 'fv2', name: '李坑古村', cover: '/images/scenic_likeng.jpg' },
+  { id: 'fv3', name: '灵岩洞', cover: '/images/scenic_cave.jpg' }
 ];
 
 module.exports = { wallet, coupons, activities, groups, merchantTypes, cart, equipment, footprints, favorites };

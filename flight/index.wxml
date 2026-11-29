@@ -1,74 +1,102 @@
-<!-- pages/flight/index.wxml 机票预订 -->
+<!--pages/flight/index.wxml 机票预订-->
 <view class="page">
-  <!-- 搜索卡片 -->
-  <view class="search-card">
-    <view class="trip-type">
-      <text class="type {{tripType === 0 ? 'type--on' : ''}}" bindtap="onTypeTap" data-type="0">单程</text>
-      <text class="type {{tripType === 1 ? 'type--on' : ''}}" bindtap="onTypeTap" data-type="1">往返</text>
-      <text class="cabin">{{cabin}}</text>
-    </view>
-
-    <view class="cities">
-      <view class="city">
-        <text class="city-name">{{fromCity}}</text>
-        <text class="city-sub">出发城市</text>
-      </view>
-      <view class="swap" hover-class="hover-dim" bindtap="onSwap">⇄</view>
-      <view class="city city--right">
-        <text class="city-name">{{toCity}}</text>
-        <text class="city-sub">到达城市</text>
-      </view>
-    </view>
-
-    <view class="date-row">
-      <picker mode="date" value="{{date}}" start="{{today}}" bindchange="onDateChange">
-        <view class="date-box">
-          <text class="date-label">出发日期</text>
-          <text class="date-value">{{date}}</text>
-        </view>
-      </picker>
-      <view class="search-btn" hover-class="btn-hover" bindtap="onSearch">查 询</view>
+  <!-- 顶部导航 -->
+  <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-btn" bindtap="onBack">‹</view>
+      <view class="nav-title">机票预订</view>
+      <view class="nav-btn" bindtap="onShare">⤴</view>
     </view>
   </view>
 
-  <!-- 航班列表 -->
-  <view class="section-title">为你推荐 · {{flights.length}} 个航班</view>
-  <view class="list">
-    <view class="flight-card" wx:for="{{flights}}" wx:key="id" hover-class="card-hover">
-      <view class="flight-head">
-        <view class="airline">
-          <text class="airline-logo">✈️</text>
-          <text class="airline-name">{{item.airline}} {{item.code}}</text>
-        </view>
-        <text class="discount">{{item.discount}}</text>
-      </view>
+  <scroll-view class="body" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- 头图 -->
+    <image class="hero" src="/images/hero_flight.jpg" mode="aspectFill"></image>
 
-      <view class="flight-body">
-        <view class="time-box">
-          <text class="time">{{item.depart}}</text>
-          <text class="airport">{{item.from}} {{item.fromCode}}</text>
-        </view>
-        <view class="center">
-          <text class="duration">{{item.duration}}</text>
-          <view class="line"><view class="plane">✈</view></view>
-          <text class="direct">直飞</text>
-        </view>
-        <view class="time-box time-box--right">
-          <text class="time">{{item.arrive}}</text>
-          <text class="airport">{{item.to}} {{item.toCode}}</text>
+    <!-- 搜索表单 -->
+    <view class="form-card card">
+      <!-- 单程 / 往返 -->
+      <view class="form-row">
+        <view class="tabs-inner">
+          <view class="tab {{tripType === 0 ? 'tab--active' : ''}}" data-type="0" bindtap="onTypeTap">单程</view>
+          <view class="tab {{tripType === 1 ? 'tab--active' : ''}}" data-type="1" bindtap="onTypeTap">往返</view>
         </view>
       </view>
-
-      <view class="flight-foot">
-        <view class="price-box">
-          <text class="rmb">¥</text>
-          <text class="price">{{item.price}}</text>
-          <text class="price-sub">起 · 准点率 {{item.onTime}}</text>
+      <view class="form-divider"></view>
+      <view class="form-row">
+        <view class="form-field" data-field="from" bindtap="onFieldTap">
+          <view class="field-label">出发</view>
+          <view class="field-value">{{form.from}}</view>
         </view>
-        <view class="book-btn" hover-class="hover-dim" catchtap="onBook" data-id="{{item.id}}">预订</view>
+        <view class="form-arrow" bindtap="onSwap">⇄</view>
+        <view class="form-field" data-field="to" bindtap="onFieldTap">
+          <view class="field-label">到达</view>
+          <view class="field-value">{{form.to}}</view>
+        </view>
       </view>
+      <view class="form-divider"></view>
+      <view class="form-row">
+        <picker class="form-field" mode="date" value="{{form.dateValue}}" start="{{today}}" bindchange="onDateChange">
+          <view class="field-label">出发日期</view>
+          <view class="field-value">{{form.date}}</view>
+        </picker>
+        <view class="form-divider-v"></view>
+        <view class="form-field" data-field="cabin" bindtap="onFieldTap">
+          <view class="field-label">舱位</view>
+          <view class="field-value">{{form.cabin}}</view>
+        </view>
+      </view>
+      <view class="btn-primary" bindtap="onSearch">查询机票</view>
     </view>
-  </view>
 
-  <view class="bottom-tip">- 价格为 mock 数据，仅作原型演示 -</view>
+    <!-- 热门航线 -->
+    <view class="section">
+      <view class="section-title">热门航线</view>
+      <scroll-view class="h-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="h-scroll-inner">
+          <view class="route-card" wx:for="{{routes}}" wx:key="id" data-to="{{item.to}}" bindtap="onRouteTap">
+            <view class="route-line">{{item.from}} → {{item.to}}</view>
+            <view class="route-price">¥{{item.price}}<text class="route-unit">起</text></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 筛选标签 -->
+    <view class="section">
+      <scroll-view class="tabs" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="tabs-inner">
+          <view class="tab {{activeTab === item.key ? 'tab--active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabTap">{{item.label}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 航班列表 -->
+    <view class="section">
+      <view class="flight-list">
+        <view class="flight-row" wx:for="{{filtered}}" wx:key="id" data-no="{{item.no}}" bindtap="onBook">
+          <view class="flight-main">
+            <view class="flight-time">{{item.depart}}</view>
+            <view class="flight-from">{{item.from}}</view>
+          </view>
+          <view class="flight-mid">
+            <view class="flight-no">{{item.airline}} {{item.no}}</view>
+            <view class="flight-duration">{{item.duration}} · {{item.stops}}</view>
+            <view class="flight-bar"></view>
+          </view>
+          <view class="flight-main flight-right">
+            <view class="flight-time">{{item.arrive}}</view>
+            <view class="flight-from">{{item.to}}</view>
+          </view>
+          <view class="flight-price">
+            <view class="price">¥{{item.price}}</view>
+            <view class="detail-btn">预订</view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{filtered.length === 0}}" class="empty">暂无符合条件的航班</view>
+    </view>
+
+    <view class="bottom-tip">— 机票价格以实际查询为准 —</view>
+  </scroll-view>
 </view>

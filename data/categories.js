@@ -1,15 +1,13 @@
-// data/categories.js - 首页功能九宫格 & 分类标签
-
-// 九宫格入口（按设计为 8 项，两行四列）
+// data/categories.js - 首页功能九宫格 & 分类标签（图标取自 PSD 裁切资源）
 const categories = [
-  { id: 'flight', name: '机票', icon: '✈️' },
-  { id: 'car', name: '租车', icon: '🚗' },
-  { id: 'dest', name: '目的地', icon: '📍' },
-  { id: 'hotel', name: '酒店', icon: '🏨' },
-  { id: 'scenic', name: '景点', icon: '🏞️' },
-  { id: 'ticket', name: '门票', icon: '🎫' },
-  { id: 'guide', name: '攻略', icon: '📖' },
-  { id: 'mall', name: '商城', icon: '🛍️' }
+  { id: 'flight', name: '机票', icon: '/images/icon_flight.png' },
+  { id: 'car', name: '租车', icon: '/images/icon_car.png' },
+  { id: 'dest', name: '目的地', icon: '/images/icon_dest.png' },
+  { id: 'hotel', name: '酒店', icon: '/images/icon_hotel.png' },
+  { id: 'scenic', name: '景点', icon: '/images/icon_scenic.png' },
+  { id: 'ticket', name: '门票', icon: '/images/icon_ticket.png' },
+  { id: 'guide', name: '攻略', icon: '/images/icon_guide.png' },
+  { id: 'mall', name: '商城', icon: '/images/icon_mall.png' }
 ];
 
 // 首页热门推荐分类标签
