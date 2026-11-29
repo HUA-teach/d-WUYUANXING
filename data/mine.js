@@ -2,12 +2,14 @@
 
 const userProfile = {
   nickname: '大白',
-  avatar: '/images/avatar_mine.jpg',
-  // 顶部三组数据：浏览历史 / 收藏 / 红包优惠券
+  avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20friendly%20young%20Chinese%20woman%20traveler%20smiling%2C%20natural%20light%2C%20photorealistic%20headshot&image_size=square',
+  // 顶部五组数据：浏览历史 / 收藏 / 红包优惠券 / 我的关注 / 我的粉丝
   stats: [
-    { label: '浏览历史', value: '10' },
-    { label: '收藏', value: '12' },
-    { label: '红包优惠券', value: '2' }
+    { key: 'footprints', label: '浏览历史', value: '10' },
+    { key: 'favorites', label: '收藏', value: '12' },
+    { key: 'coupon', label: '红包优惠券', value: '2' },
+    { key: 'follow', label: '我的关注', value: '56' },
+    { key: 'fans', label: '我的粉丝', value: '12' }
   ]
 };
 

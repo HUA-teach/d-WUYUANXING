@@ -1,0 +1,78 @@
+// data/flights.js - 机票数据（mock）
+module.exports = [
+  {
+    id: 'f1',
+    airline: '江西航空',
+    code: 'RY8921',
+    from: '南昌',
+    fromCode: 'KHN',
+    to: '上饶',
+    toCode: 'SQD',
+    depart: '07:20',
+    arrive: '08:05',
+    duration: '45分钟',
+    price: 320,
+    discount: '4.2折',
+    onTime: '98%'
+  },
+  {
+    id: 'f2',
+    airline: '中国国航',
+    code: 'CA1883',
+    from: '北京',
+    fromCode: 'PEK',
+    to: '上饶',
+    toCode: 'SQD',
+    depart: '09:10',
+    arrive: '11:45',
+    duration: '2小时35分',
+    price: 680,
+    discount: '5.1折',
+    onTime: '95%'
+  },
+  {
+    id: 'f3',
+    airline: '东方航空',
+    code: 'MU5237',
+    from: '上海',
+    fromCode: 'SHA',
+    to: '上饶',
+    toCode: 'SQD',
+    depart: '12:30',
+    arrive: '14:10',
+    duration: '1小时40分',
+    price: 520,
+    discount: '4.8折',
+    onTime: '96%'
+  },
+  {
+    id: 'f4',
+    airline: '南方航空',
+    code: 'CZ3567',
+    from: '广州',
+    fromCode: 'CAN',
+    to: '上饶',
+    toCode: 'SQD',
+    depart: '16:40',
+    arrive: '19:05',
+    duration: '2小时25分',
+    price: 610,
+    discount: '4.5折',
+    onTime: '93%'
+  },
+  {
+    id: 'f5',
+    airline: '成都航空',
+    code: 'EU2233',
+    from: '成都',
+    fromCode: 'CTU',
+    to: '上饶',
+    toCode: 'SQD',
+    depart: '18:20',
+    arrive: '21:10',
+    duration: '2小时50分',
+    price: 705,
+    discount: '5.4折',
+    onTime: '91%'
+  }
+];

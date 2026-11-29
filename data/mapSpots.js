@@ -1,13 +1,15 @@
-// data/mapSpots.js - 目的地地图页的景区坐标点位（mock，坐标为示意值）
-module.exports = [
-  { id: 'huangling', name: '篁岭晒秋', latitude: 29.3288, longitude: 117.9233, rating: 4.8 },
-  { id: 'moon', name: '月亮湾', latitude: 29.3133, longitude: 117.8333, rating: 4.6 },
-  { id: 'cave', name: '灵岩洞', latitude: 29.3906, longitude: 117.7506, rating: 4.5 },
-  { id: 'wunvzhou', name: '婺女洲', latitude: 29.2647, longitude: 117.8561, rating: 4.7 },
-  { id: 'likeng', name: '李坑古村', latitude: 29.3306, longitude: 117.7894, rating: 4.4 },
-  { id: 'jiangwan', name: '江湾', latitude: 29.3939, longitude: 117.9536, rating: 4.3 },
-  { id: 'qingyuan', name: '庆源古村', latitude: 29.4658, longitude: 118.01, rating: 4.5 },
-  { id: 'wolonggu', name: '卧龙谷', latitude: 29.4289, longitude: 117.76, rating: 4.4 },
-  { id: 'rainbow', name: '彩虹桥', latitude: 29.3114, longitude: 117.7461, rating: 4.3 },
-  { id: 'shimenxia', name: '石门峡', latitude: 29.325, longitude: 117.918, rating: 4.2 }
+// data/mapSpots.js - 婺源景区地图点位（经纬度为示意值，可按真实坐标替换）
+const mapSpots = [
+  { id: 'huangling', name: '篁岭晒秋', latitude: 29.3138, longitude: 117.9548, rating: 4.8, price: 145, cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Huangling_Village_20231020_11.jpg/960px-Huangling_Village_20231020_11.jpg' },
+  { id: 'moon', name: '月亮湾', latitude: 29.2984, longitude: 117.9162, rating: 4.6, price: 0, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Wuyuan%20Moon%20Bay%2C%20crescent%20shaped%20green%20island%20surrounded%20by%20emerald%20river%2C%20morning%20mist%2C%20Huizhou%20village%20in%20background%2C%20photorealistic%20landscape%20travel%20photography&image_size=landscape_4_3' },
+  { id: 'cave', name: '灵岩洞', latitude: 29.4021, longitude: 117.7954, rating: 4.5, price: 80, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lingyan%20Cave%20in%20Wuyuan%20Jiangxi%2C%20karst%20cave%20interior%20with%20stalactites%20and%20colorful%20lighting%2C%20wooden%20walkway%2C%20photorealistic&image_size=landscape_4_3' },
+  { id: 'wunvzhou', name: '婺女洲', latitude: 29.2673, longitude: 117.8471, rating: 4.7, price: 120, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Wunvzhou%20resort%20in%20Wuyuan%20at%20night%2C%20Huizhou%20style%20white%20wall%20buildings%2C%20golden%20lights%20reflected%20on%20water%2C%20light%20show%2C%20photorealistic&image_size=landscape_4_3' },
+  { id: 'likeng', name: '李坑古村', latitude: 29.2841, longitude: 117.8793, rating: 4.4, price: 60, cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1_likeng_wuyuan_jiangxi_2025.jpg/960px-1_likeng_wuyuan_jiangxi_2025.jpg' },
+  { id: 'jiangwan', name: '江湾', latitude: 29.3274, longitude: 117.9251, rating: 4.3, price: 60, cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Wuyuan_Jiangwan_20120331-01.jpg/960px-Wuyuan_Jiangwan_20120331-01.jpg' },
+  { id: 'qingyuan', name: '庆源古村', latitude: 29.4312, longitude: 117.7887, rating: 4.5, price: 30, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Qingyuan%20ancient%20village%20in%20Wuyuan%20in%20spring%2C%20yellow%20rapeseed%20flower%20fields%20around%20white%20wall%20black%20tile%20Huizhou%20houses%2C%20photorealistic%20aerial%20view&image_size=landscape_4_3' },
+  { id: 'wolonggu', name: '卧龙谷', latitude: 29.4483, longitude: 117.7231, rating: 4.4, price: 55, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Wolong%20Valley%20in%20Wuyuan%2C%20waterfall%20in%20lush%20green%20forest%2C%20clear%20rocky%20stream%20with%20mist%2C%20photorealistic%20nature%20photography&image_size=landscape_4_3' },
+  { id: 'rainbow', name: '彩虹桥', latitude: 29.3121, longitude: 117.7893, rating: 4.3, price: 45, cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Huangling_Village_20231020_11.jpg/960px-Huangling_Village_20231020_11.jpg' },
+  { id: 'shimenxia', name: '篁岭石门峡', latitude: 29.3082, longitude: 117.9452, rating: 4.2, price: 50, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lingyan%20Cave%20in%20Wuyuan%20Jiangxi%2C%20karst%20cave%20interior%20with%20stalactites%20and%20colorful%20lighting%2C%20wooden%20walkway%2C%20photorealistic&image_size=landscape_4_3' }
 ];
+
+module.exports = { mapSpots };
