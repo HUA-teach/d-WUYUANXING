@@ -1,0 +1,58 @@
+<!-- pages/guideDetail/index.wxml 攻略详情页 -->
+<view class="page" wx:if="{{guide}}">
+  <!-- 封面 -->
+  <image class="cover" src="{{guide.cover}}" mode="aspectFill" />
+
+  <view class="body">
+    <!-- 标题与作者 -->
+    <view class="title">{{guide.title}}</view>
+    <view class="author-row">
+      <image class="author-avatar" src="{{guide.avatar}}" mode="aspectFill" />
+      <view class="author-info">
+        <text class="author-name">{{guide.author}}</text>
+        <text class="author-meta">{{guide.tag}} · {{guide.views}} 阅读</text>
+      </view>
+    </view>
+
+    <view class="divider" />
+
+    <!-- 长图文内容：段落 / 图片 / 小贴士，段落里的景点名为超链接 -->
+    <view class="content">
+      <block wx:for="{{guide.detail.blocks}}" wx:key="bid" wx:for-item="block">
+        <!-- 段落 -->
+        <view class="para" wx:if="{{block.type === 'p'}}">
+          <text class="seg {{seg.sid ? 'seg--link' : ''}}" wx:for="{{block.segments}}" wx:for-item="seg"
+            wx:key="text" data-sid="{{seg.sid}}" catchtap="onSegTap">{{seg.text}}</text>
+        </view>
+
+        <!-- 图片 -->
+        <image class="content-img" wx:elif="{{block.type === 'img'}}" src="{{block.src}}" mode="widthFix" />
+
+        <!-- 小贴士 -->
+        <view class="tip-card" wx:elif="{{block.type === 'tip'}}">
+          <text class="tip-icon">💡</text>
+          <text class="tip-text">{{block.text}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="end-tip">—— 攻略内容均为用户分享，仅供参考 ——</view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="act {{liked ? 'act--on' : ''}}" hover-class="hover-dim" bindtap="onLike">
+      <text class="act-icon">{{liked ? '❤️' : '🤍'}}</text>
+      <text class="act-text">{{likes}}</text>
+    </view>
+    <view class="act {{favorited ? 'act--on' : ''}}" hover-class="hover-dim" bindtap="onFavorite">
+      <text class="act-icon">{{favorited ? '⭐' : '☆'}}</text>
+      <text class="act-text">收藏</text>
+    </view>
+    <view class="act" hover-class="hover-dim" bindtap="onShare">
+      <text class="act-icon">↗</text>
+      <text class="act-text">分享</text>
+    </view>
+    <view class="go-btn" hover-class="btn-hover" bindtap="onGoScenic">查看景点</view>
+  </view>
+</view>

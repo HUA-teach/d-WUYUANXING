@@ -1,0 +1,156 @@
+/* pages/forgot/index.wxss 找回密码 */
+.page {
+  min-height: 100vh;
+  padding: 40rpx 48rpx;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+/* 步骤条 */
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 0 48rpx;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #e6e6dd;
+  font-size: 26rpx;
+  line-height: 56rpx;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.step--on .step-dot {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(47, 143, 107, 0.35);
+}
+
+.step-text {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.step--on .step-text {
+  color: var(--primary-dark);
+}
+
+.step-line {
+  width: 160rpx;
+  height: 4rpx;
+  margin: 0 16rpx 30rpx;
+  background: #e6e6dd;
+}
+
+.step-line--on {
+  background: var(--primary-light);
+}
+
+.form-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 28rpx;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+  margin-bottom: 20rpx;
+  padding: 0 24rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.label {
+  width: 140rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.phone-text {
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.ph {
+  color: var(--text-3);
+  font-size: 26rpx;
+}
+
+.code-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  background: var(--tag-bg);
+  font-size: 22rpx;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.code-btn--disabled {
+  background: #eef0e8;
+  color: var(--text-3);
+}
+
+.error-tip {
+  margin: -8rpx 0 16rpx 144rpx;
+  font-size: 24rpx;
+  color: #e53935;
+}
+
+.submit-btn {
+  height: 96rpx;
+  margin-top: 32rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 96rpx;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 6rpx 18rpx rgba(47, 143, 107, 0.35);
+}
+
+.btn-hover {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.back-link {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+.tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}

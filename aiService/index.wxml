@@ -1,0 +1,38 @@
+<!-- pages/aiService/index.wxml AI 客服聊天 -->
+<view class="page">
+  <!-- 客服信息条 -->
+  <view class="bot-bar">
+    <view class="bot-avatar">🤖</view>
+    <view class="bot-info">
+      <text class="bot-name">婺源行 AI 客服</text>
+      <text class="bot-status">在线 · 秒回 · 7×24 小时</text>
+    </view>
+    <view class="bot-tag">智能助手</view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="msg-scroll" scroll-y scroll-into-view="{{toView}}" scroll-with-animation>
+    <view class="msg-list">
+      <view class="msg {{item.role === 'user' ? 'msg--user' : ''}}" wx:for="{{messages}}" wx:key="id" id="msg-{{index}}">
+        <view class="msg-avatar" wx:if="{{item.role === 'bot'}}">🤖</view>
+        <view class="bubble {{item.role === 'user' ? 'bubble--user' : ''}}">{{item.text}}</view>
+        <view class="msg-avatar msg-avatar--user" wx:if="{{item.role === 'user'}}">大</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 常见问题快捷入口 -->
+  <scroll-view class="quick-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="quick-inner">
+      <view class="quick-item" wx:for="{{quick}}" wx:key="*this" hover-class="hover-dim"
+        bindtap="onQuick" data-text="{{item}}">{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar">
+    <input class="input" value="{{draft}}" placeholder="请输入你的问题…" confirm-type="send"
+      bindinput="onInput" bindconfirm="onSend" />
+    <view class="send-btn {{draft ? '' : 'send-btn--disabled'}}" hover-class="hover-dim" bindtap="onSend">发送</view>
+  </view>
+</view>

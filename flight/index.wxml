@@ -1,0 +1,74 @@
+<!-- pages/flight/index.wxml 机票预订 -->
+<view class="page">
+  <!-- 搜索卡片 -->
+  <view class="search-card">
+    <view class="trip-type">
+      <text class="type {{tripType === 0 ? 'type--on' : ''}}" bindtap="onTypeTap" data-type="0">单程</text>
+      <text class="type {{tripType === 1 ? 'type--on' : ''}}" bindtap="onTypeTap" data-type="1">往返</text>
+      <text class="cabin">{{cabin}}</text>
+    </view>
+
+    <view class="cities">
+      <view class="city">
+        <text class="city-name">{{fromCity}}</text>
+        <text class="city-sub">出发城市</text>
+      </view>
+      <view class="swap" hover-class="hover-dim" bindtap="onSwap">⇄</view>
+      <view class="city city--right">
+        <text class="city-name">{{toCity}}</text>
+        <text class="city-sub">到达城市</text>
+      </view>
+    </view>
+
+    <view class="date-row">
+      <picker mode="date" value="{{date}}" start="{{today}}" bindchange="onDateChange">
+        <view class="date-box">
+          <text class="date-label">出发日期</text>
+          <text class="date-value">{{date}}</text>
+        </view>
+      </picker>
+      <view class="search-btn" hover-class="btn-hover" bindtap="onSearch">查 询</view>
+    </view>
+  </view>
+
+  <!-- 航班列表 -->
+  <view class="section-title">为你推荐 · {{flights.length}} 个航班</view>
+  <view class="list">
+    <view class="flight-card" wx:for="{{flights}}" wx:key="id" hover-class="card-hover">
+      <view class="flight-head">
+        <view class="airline">
+          <text class="airline-logo">✈️</text>
+          <text class="airline-name">{{item.airline}} {{item.code}}</text>
+        </view>
+        <text class="discount">{{item.discount}}</text>
+      </view>
+
+      <view class="flight-body">
+        <view class="time-box">
+          <text class="time">{{item.depart}}</text>
+          <text class="airport">{{item.from}} {{item.fromCode}}</text>
+        </view>
+        <view class="center">
+          <text class="duration">{{item.duration}}</text>
+          <view class="line"><view class="plane">✈</view></view>
+          <text class="direct">直飞</text>
+        </view>
+        <view class="time-box time-box--right">
+          <text class="time">{{item.arrive}}</text>
+          <text class="airport">{{item.to}} {{item.toCode}}</text>
+        </view>
+      </view>
+
+      <view class="flight-foot">
+        <view class="price-box">
+          <text class="rmb">¥</text>
+          <text class="price">{{item.price}}</text>
+          <text class="price-sub">起 · 准点率 {{item.onTime}}</text>
+        </view>
+        <view class="book-btn" hover-class="hover-dim" catchtap="onBook" data-id="{{item.id}}">预订</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">- 价格为 mock 数据，仅作原型演示 -</view>
+</view>

@@ -1,0 +1,284 @@
+/* pages/dayTrip/index.wxss 一日游规划 */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  background: var(--bg);
+}
+
+.header {
+  padding: 36rpx 32rpx 24rpx;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.header-title {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.header-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 人群选择 */
+.crowd-tabs {
+  display: flex;
+  margin: -20rpx 24rpx 0;
+  padding: 16rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.crowd {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 0;
+  border-radius: 14rpx;
+}
+
+.crowd--on {
+  background: var(--tag-bg);
+}
+
+.crowd-icon {
+  font-size: 34rpx;
+}
+
+.crowd-name {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.crowd--on .crowd-name {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* 路线卡 */
+.card {
+  margin: 24rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-meta {
+  font-size: 22rpx;
+  color: var(--primary);
+}
+
+.card-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* 路线步骤 */
+.route {
+  margin-top: 20rpx;
+}
+
+.route-item {
+  display: flex;
+  align-items: stretch;
+  padding-bottom: 8rpx;
+}
+
+.route-left {
+  width: 56rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.route-dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: var(--tag-bg);
+  border: 2rpx solid var(--primary-light);
+  font-size: 22rpx;
+  line-height: 42rpx;
+  text-align: center;
+  color: var(--primary-dark);
+  flex-shrink: 0;
+}
+
+.route-dot--start {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.route-dot--end {
+  background: #ffffff;
+  border-color: var(--price);
+  color: var(--price);
+}
+
+.route-line {
+  flex: 1;
+  width: 2rpx;
+  margin: 4rpx 0;
+  background: var(--border);
+}
+
+.route-body {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 22rpx 12rpx;
+}
+
+.route-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.route-desc {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.route-tag {
+  display: inline-block;
+  margin-top: 8rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: #f2f4ee;
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.route-arrow {
+  width: 32rpx;
+  font-size: 22rpx;
+  color: var(--border);
+  text-align: center;
+}
+
+/* 操作 */
+.plan-actions {
+  display: flex;
+  margin-top: 12rpx;
+}
+
+.plan-btn {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 42rpx;
+  font-size: 28rpx;
+  line-height: 84rpx;
+  text-align: center;
+}
+
+.plan-btn--ghost {
+  margin-right: 16rpx;
+  border: 2rpx solid var(--primary);
+  color: var(--primary);
+}
+
+.plan-btn--main {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.section-title {
+  margin: 8rpx 24rpx;
+}
+
+.post-list {
+  padding: 0 24rpx;
+}
+
+.post {
+  display: flex;
+  margin-bottom: 16rpx;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.post-hover {
+  background: #fbfaf5;
+}
+
+.post-img {
+  width: 160rpx;
+  height: 130rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+
+.post-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-content {
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+
+.post-avatar {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+}
+
+.post-author {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: var(--text-2);
+}
+
+.post-likes {
+  margin-left: auto;
+  font-size: 20rpx;
+  color: var(--price);
+}
+
+.bottom-tip {
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.hover-dim {
+  opacity: 0.75;
+}

@@ -1,0 +1,47 @@
+<!-- pages/car/index.wxml 租车 -->
+<view class="page">
+  <!-- 取还车信息 -->
+  <view class="info-card">
+    <view class="row">
+      <text class="row-label">取车城市</text>
+      <text class="row-value">{{city}} · 婺源县城取车点</text>
+    </view>
+    <view class="row">
+      <text class="row-label">取车时间</text>
+      <picker mode="date" value="{{pickDate}}" start="{{today}}" bindchange="onPickChange">
+        <text class="row-value row-value--link">{{pickDate}} ›</text>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="row-label">还车时间</text>
+      <picker mode="date" value="{{returnDate}}" start="{{pickDate}}" bindchange="onReturnChange">
+        <text class="row-value row-value--link">{{returnDate}} ›</text>
+      </picker>
+    </view>
+    <view class="row row--last">
+      <text class="row-label">租期</text>
+      <text class="row-value">{{days}} 天</text>
+    </view>
+  </view>
+
+  <!-- 车型列表 -->
+  <view class="section-title">可租车型 · {{cars.length}} 款</view>
+  <view class="list">
+    <view class="car-card" wx:for="{{cars}}" wx:key="id" hover-class="card-hover">
+      <image class="car-img" src="{{item.cover}}" mode="aspectFill" />
+      <view class="car-body">
+        <view class="car-name">{{item.name}}</view>
+        <view class="car-spec">{{item.type}} · {{item.seats}} · {{item.gear}}</view>
+        <view class="car-tags">
+          <text class="car-tag" wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+        </view>
+        <view class="car-foot">
+          <view class="car-price"><text class="rmb">¥</text>{{item.price}}<text class="per">/天</text></view>
+          <view class="book-btn" hover-class="hover-dim" bindtap="onBook" data-id="{{item.id}}">立即租车</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">- 含基础保险，支持异地还车（mock） -</view>
+</view>

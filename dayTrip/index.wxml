@@ -1,0 +1,65 @@
+<!-- pages/dayTrip/index.wxml 一日游规划 -->
+<view class="page">
+  <view class="header">
+    <view class="header-title">一日游规划</view>
+    <view class="header-sub">按人群推荐路线，照着走就行</view>
+  </view>
+
+  <!-- 人群选择 -->
+  <view class="crowd-tabs">
+    <view wx:for="{{crowds}}" wx:key="id"
+      class="crowd {{activeCrowd === item.id ? 'crowd--on' : ''}}"
+      bindtap="onCrowdTap" data-id="{{item.id}}">
+      <text class="crowd-icon">{{item.icon}}</text>
+      <text class="crowd-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 路线 -->
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">{{currentPlan.title}}</text>
+      <text class="card-meta">{{currentPlan.total}}</text>
+    </view>
+    <view class="card-desc">{{currentPlan.desc}}</view>
+
+    <view class="route">
+      <view class="route-item" wx:for="{{currentPlan.steps}}" wx:key="name">
+        <view class="route-left">
+          <view class="route-dot {{index === 0 ? 'route-dot--start' : ''}} {{index === currentPlan.steps.length - 1 ? 'route-dot--end' : ''}}">{{index + 1}}</view>
+          <view class="route-line" wx:if="{{index !== currentPlan.steps.length - 1}}" />
+        </view>
+        <view class="route-body">
+          <view class="route-name">{{item.name}}</view>
+          <view class="route-desc">{{item.desc}}</view>
+          <view class="route-tag">{{item.time}} · {{item.transport}}</view>
+        </view>
+        <text class="route-arrow" wx:if="{{index !== currentPlan.steps.length - 1}}">↓</text>
+      </view>
+    </view>
+
+    <view class="plan-actions">
+      <view class="plan-btn plan-btn--ghost" hover-class="hover-dim" bindtap="onSave">收藏路线</view>
+      <view class="plan-btn plan-btn--main" hover-class="hover-dim" bindtap="onStart">按此路线出行</view>
+    </view>
+  </view>
+
+  <!-- 其他用户帖子参考 -->
+  <view class="section-title">其他用户的分享</view>
+  <view class="post-list">
+    <view class="post" wx:for="{{posts}}" wx:key="id" hover-class="post-hover"
+      bindtap="onPostTap" data-id="{{item.id}}">
+      <image class="post-img" src="{{item.images[0]}}" mode="aspectFill" wx:if="{{item.images.length > 0}}" />
+      <view class="post-body">
+        <view class="post-content ellipsis-2">{{item.content}}</view>
+        <view class="post-meta">
+          <image class="post-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <text class="post-author">{{item.author}}</text>
+          <text class="post-likes">♥ {{item.likes}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">- 路线仅供参考，实际以景区公告为准 -</view>
+</view>

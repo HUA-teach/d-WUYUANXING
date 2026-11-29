@@ -22,34 +22,34 @@ const activities = [
 ];
 
 const groups = [
-  { id: 'gr1', name: '周末婺源摄影搭子', members: 12, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Wuyuan%20Moon%20Bay%2C%20crescent%20shaped%20green%20island%20surrounded%20by%20emerald%20river%2C%20morning%20mist%2C%20Huizhou%20village%20in%20background%2C%20photorealistic%20landscape%20travel%20photography&image_size=landscape_4_3', desc: '一起蹲晨雾、拍晒秋' },
-  { id: 'gr2', name: '亲子古村研学团', members: 8, cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1_likeng_wuyuan_jiangxi_2025.jpg/960px-1_likeng_wuyuan_jiangxi_2025.jpg', desc: '带孩子认识徽派建筑' }
+  { id: 'gr1', name: '周末婺源摄影搭子', members: 12, cover: '/images/real/moonbay.jpg', desc: '一起蹲晨雾、拍晒秋' },
+  { id: 'gr2', name: '亲子古村研学团', members: 8, cover: '/images/real/likeng.jpg', desc: '带孩子认识徽派建筑' }
 ];
 
 const merchantTypes = ['民宿 / 酒店', '餐饮美食', '景区门票', '文创商店', '旅拍服务'];
 
 const cart = [
-  { id: 'ca1', name: '婺源皇菊 礼盒装', price: 88, count: 1, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20dried%20imperial%20chrysanthemum%20tea%20in%20a%20gift%20box%2C%20product%20photography%2C%20warm%20light%2C%20clean%20background&image_size=square' },
-  { id: 'ca2', name: '徽派马头墙冰箱贴', price: 39, count: 2, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Huizhou%20horse%20head%20wall%20fridge%20magnet%20souvenir%2C%20product%20photography%2C%20clean%20background&image_size=square' }
+  { id: 'ca1', name: '婺源皇菊 礼盒装', price: 88, count: 1, cover: '/images/real/chrys.jpg' },
+  { id: 'ca2', name: '徽派马头墙冰箱贴', price: 39, count: 2, cover: '/images/real/jiangwan.jpg' }
 ];
 
 const equipment = [
-  { id: 'e1', name: '登山防滑鞋', reason: '卧龙谷 / 石门峡溯溪必备', price: 199, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anti%20slip%20hiking%20shoes%2C%20product%20photography%2C%20clean%20background&image_size=square' },
-  { id: 'e2', name: '便携雨衣', reason: '山区天气多变', price: 29, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=portable%20raincoat%20folded%20neatly%2C%20outdoor%20equipment%20product%20photography%2C%20clean%20background&image_size=square' },
-  { id: 'e3', name: '偏光镜', reason: '拍白墙黛瓦压反光', price: 159, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=polarized%20sunglasses%2C%20product%20photography%2C%20clean%20background&image_size=square' },
-  { id: 'e4', name: '充电宝 20000mAh', reason: '全天拍摄续航', price: 129, cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=20000mAh%20portable%20power%20bank%2C%20product%20photography%2C%20clean%20background&image_size=square' }
+  { id: 'e1', name: '登山防滑鞋', reason: '卧龙谷 / 石门峡溯溪必备', price: 199, cover: '/images/real/shoes.jpg' },
+  { id: 'e2', name: '便携雨衣', reason: '山区天气多变', price: 29, cover: '/images/real/raincoat.jpg' },
+  { id: 'e3', name: '偏光镜', reason: '拍白墙黛瓦压反光', price: 159, cover: '/images/real/sunglasses.jpg' },
+  { id: 'e4', name: '充电宝 20000mAh', reason: '全天拍摄续航', price: 129, cover: '/images/real/battery.jpg' }
 ];
 
 const footprints = [
-  { id: 'fp1', name: '篁岭晒秋', time: '2026-11-21 15:20', cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Huangling_Village_20231020_11.jpg/960px-Huangling_Village_20231020_11.jpg' },
-  { id: 'fp2', name: '月亮湾', time: '2026-11-20 07:10', cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Wuyuan%20Moon%20Bay%2C%20crescent%20shaped%20green%20island%20surrounded%20by%20emerald%20river%2C%20morning%20mist%2C%20Huizhou%20village%20in%20background%2C%20photorealistic%20landscape%20travel%20photography&image_size=landscape_4_3' },
-  { id: 'fp3', name: '婺女洲', time: '2026-11-19 20:05', cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Wunvzhou%20resort%20in%20Wuyuan%20at%20night%2C%20Huizhou%20style%20white%20wall%20buildings%2C%20golden%20lights%20reflected%20on%20water%2C%20light%20show%2C%20photorealistic&image_size=landscape_4_3' }
+  { id: 'fp1', name: '篁岭晒秋', time: '2026-11-21 15:20', cover: '/images/real/huangling.jpg' },
+  { id: 'fp2', name: '月亮湾', time: '2026-11-20 07:10', cover: '/images/real/moonbay.jpg' },
+  { id: 'fp3', name: '婺女洲', time: '2026-11-19 20:05', cover: '/images/real/night.jpg' }
 ];
 
 const favorites = [
-  { id: 'fv1', name: '篁岭晒秋', cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Huangling_Village_20231020_11.jpg/960px-Huangling_Village_20231020_11.jpg' },
-  { id: 'fv2', name: '李坑古村', cover: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1_likeng_wuyuan_jiangxi_2025.jpg/960px-1_likeng_wuyuan_jiangxi_2025.jpg' },
-  { id: 'fv3', name: '灵岩洞', cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lingyan%20Cave%20in%20Wuyuan%20Jiangxi%2C%20karst%20cave%20interior%20with%20stalactites%20and%20colorful%20lighting%2C%20wooden%20walkway%2C%20photorealistic&image_size=landscape_4_3' }
+  { id: 'fv1', name: '篁岭晒秋', cover: '/images/real/huangling.jpg' },
+  { id: 'fv2', name: '李坑古村', cover: '/images/real/likeng.jpg' },
+  { id: 'fv3', name: '灵岩洞', cover: '/images/real/cave.jpg' }
 ];
 
 module.exports = { wallet, coupons, activities, groups, merchantTypes, cart, equipment, footprints, favorites };

@@ -1,0 +1,35 @@
+<!-- pages/guide/index.wxml 引导页 -->
+<view class="page">
+  <swiper class="swiper" autoplay="{{false}}" circular="{{false}}" bindchange="onChange" current="{{current}}">
+    <swiper-item wx:for="{{slides}}" wx:key="id">
+      <view class="slide">
+        <image class="slide-bg" src="{{item.image}}" mode="aspectFill" />
+        <view class="slide-mask" />
+        <view class="slide-content">
+          <view class="slide-en">{{item.en}}</view>
+          <view class="slide-title">{{item.title}}</view>
+          <view class="slide-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 底部：指示点 + 圆圈箭头 -->
+  <view class="bottom">
+    <view class="dots">
+      <view wx:for="{{slides}}" wx:key="id" class="dot {{current === index ? 'dot--active' : ''}}" />
+    </view>
+
+    <view class="actions">
+      <text class="skip" bindtap="onSkip">跳过</text>
+
+      <!-- 最后一张显示圆圈箭头，可直接进入登录页 -->
+      <view wx:if="{{current === slides.length - 1}}" class="arrow-btn" hover-class="arrow-hover" bindtap="onStart">
+        <text class="arrow-icon">→</text>
+      </view>
+      <view wx:else class="next-btn" hover-class="arrow-hover" bindtap="onNext">
+        <text class="next-icon">›</text>
+      </view>
+    </view>
+  </view>
+</view>

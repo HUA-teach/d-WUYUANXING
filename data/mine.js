@@ -2,7 +2,7 @@
 
 const userProfile = {
   nickname: '大白',
-  avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20friendly%20young%20Chinese%20woman%20traveler%20smiling%2C%20natural%20light%2C%20photorealistic%20headshot&image_size=square',
+  avatar: '/images/real/avatar2.jpg',
   // 顶部五组数据：浏览历史 / 收藏 / 红包优惠券 / 我的关注 / 我的粉丝
   stats: [
     { key: 'footprints', label: '浏览历史', value: '10' },

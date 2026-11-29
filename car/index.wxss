@@ -1,0 +1,141 @@
+/* pages/car/index.wxss 租车 */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  background: var(--bg);
+}
+
+.info-card {
+  margin: 24rpx;
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid var(--divider);
+}
+
+.row--last {
+  border-bottom: none;
+}
+
+.row-label {
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+.row-value {
+  font-size: 26rpx;
+  color: var(--text);
+}
+
+.row-value--link {
+  color: var(--primary);
+}
+
+.list {
+  padding: 0 24rpx;
+}
+
+.car-card {
+  display: flex;
+  margin-bottom: 20rpx;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.card-hover {
+  transform: scale(0.99);
+}
+
+.car-img {
+  width: 220rpx;
+  height: 170rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.car-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-left: 16rpx;
+}
+
+.car-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.car-spec {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.car-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.car-tag {
+  margin: 0 8rpx 6rpx 0;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background: var(--tag-bg);
+  font-size: 18rpx;
+  color: var(--primary-dark);
+}
+
+.car-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.car-price {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--price);
+}
+
+.rmb {
+  font-size: 22rpx;
+}
+
+.per {
+  font-size: 20rpx;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.book-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.bottom-tip {
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.hover-dim {
+  opacity: 0.75;
+}

@@ -1,0 +1,82 @@
+<!-- pages/circle/index.wxml 互动圈 -->
+<view class="page">
+  <!-- 顶部功能导航：左返回 + 中间标题 -->
+  <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" hover-class="hover-dim" bindtap="onBack">‹</view>
+      <view class="nav-title">互动圈</view>
+      <view class="nav-placeholder" />
+    </view>
+
+    <!-- 搜索框 -->
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" value="{{keyword}}" placeholder="搜索帖子、景点、用户"
+        confirm-type="search" bindinput="onSearchInput" />
+    </view>
+  </view>
+
+  <!-- 分类标签栏 -->
+  <view class="tab-wrap">
+    <scroll-view scroll-x class="tabs" enhanced show-scrollbar="{{false}}">
+      <view class="tabs-inner">
+        <view wx:for="{{circleTabs}}" wx:key="id"
+          class="tab {{active === item.id ? 'tab--active' : ''}}"
+          bindtap="onTabTap" data-id="{{item.id}}">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 纵向瀑布流帖子 -->
+  <view class="feed">
+    <view class="post-card" wx:for="{{list}}" wx:key="id">
+      <!-- 作者信息 -->
+      <view class="post-user">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="user-info">
+          <view class="author">{{item.author}}</view>
+          <view class="location ellipsis">📍 {{item.location}}</view>
+        </view>
+        <text class="post-time">{{item.time}}</text>
+      </view>
+
+      <!-- 帖子大图：左下评论气泡（自动轮播），右下点赞心 -->
+      <view class="post-img-wrap" wx:if="{{item.images.length > 0}}" bindtap="onPostTap" data-id="{{item.id}}">
+        <image class="post-img" src="{{item.images[0]}}" mode="aspectFill" />
+        <view class="img-count" wx:if="{{item.images.length > 1}}">1/{{item.images.length}}</view>
+        <view class="overlay-btns">
+          <view class="bubble" hover-class="hover-dim" bindtap="onPostTap" data-id="{{item.id}}">
+            <text class="bubble-icon">💬</text>
+            <text class="bubble-text ellipsis">{{item.commentText}}</text>
+          </view>
+          <view class="like {{item.liked ? 'like--on' : ''}}" hover-class="hover-dim" catchtap="onLike"
+            data-id="{{item.id}}">
+            <text class="like-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+            <text class="like-num">{{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 纯文字帖子 -->
+      <view class="post-text-card" wx:else bindtap="onPostTap" data-id="{{item.id}}">
+        <view class="post-content">{{item.content}}</view>
+        <view class="text-actions">
+          <text class="bubble-text ellipsis">💬 {{item.commentText}}</text>
+          <view class="like {{item.liked ? 'like--on' : ''}}" hover-class="hover-dim" catchtap="onLike"
+            data-id="{{item.id}}">
+            <text class="like-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+            <text class="like-num">{{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 图片帖正文 -->
+      <view class="post-content" wx:if="{{item.images.length > 0}}">{{item.content}}</view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">没有找到相关帖子，换个关键词试试～</view>
+  </view>
+
+  <!-- 右下角发布按钮 -->
+  <view class="publish-fab" hover-class="btn-hover" bindtap="onPublish">＋</view>
+</view>

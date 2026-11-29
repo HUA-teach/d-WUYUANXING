@@ -1,0 +1,279 @@
+/* pages/flight/index.wxss 机票预订 */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  background: var(--bg);
+}
+
+.search-card {
+  margin: 24rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.trip-type {
+  display: flex;
+  align-items: center;
+}
+
+.type {
+  margin-right: 24rpx;
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+.type--on {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.cabin {
+  margin-left: auto;
+  padding: 2rpx 14rpx;
+  border-radius: 20rpx;
+  background: var(--tag-bg);
+  font-size: 20rpx;
+  color: var(--primary-dark);
+}
+
+.cities {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+}
+
+.city {
+  flex: 1;
+}
+
+.city--right {
+  text-align: right;
+}
+
+.city-name {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.city-sub {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.swap {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--tag-bg);
+  font-size: 30rpx;
+  line-height: 64rpx;
+  text-align: center;
+  color: var(--primary);
+}
+
+.date-row {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 24rpx;
+}
+
+.date-box {
+  flex: 1;
+}
+
+.date-label {
+  display: block;
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.date-value {
+  margin-top: 4rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.search-btn {
+  width: 200rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 80rpx;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 6rpx 16rpx rgba(47, 143, 107, 0.3);
+}
+
+.section-title {
+  margin: 8rpx 24rpx 12rpx;
+}
+
+.list {
+  padding: 0 24rpx;
+}
+
+.flight-card {
+  margin-bottom: 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.card-hover {
+  transform: scale(0.99);
+}
+
+.flight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.airline {
+  display: flex;
+  align-items: center;
+}
+
+.airline-logo {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.airline-name {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.discount {
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: #fdf1e4;
+  font-size: 20rpx;
+  color: var(--autumn);
+}
+
+.flight-body {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.time-box {
+  width: 150rpx;
+}
+
+.time-box--right {
+  text-align: right;
+}
+
+.time {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.airport {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.duration {
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.line {
+  position: relative;
+  width: 100%;
+  height: 2rpx;
+  margin: 10rpx 0 6rpx;
+  background: var(--border);
+}
+
+.plane {
+  position: absolute;
+  right: -4rpx;
+  top: -14rpx;
+  font-size: 22rpx;
+  color: var(--primary);
+}
+
+.direct {
+  font-size: 20rpx;
+  color: var(--primary);
+}
+
+.flight-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid var(--divider);
+}
+
+.price-box {
+  display: flex;
+  align-items: baseline;
+}
+
+.rmb {
+  font-size: 22rpx;
+  color: var(--price);
+}
+
+.price {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--price);
+}
+
+.price-sub {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.book-btn {
+  padding: 12rpx 36rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  font-size: 26rpx;
+  color: #ffffff;
+}
+
+.bottom-tip {
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.btn-hover {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.hover-dim {
+  opacity: 0.7;
+}
